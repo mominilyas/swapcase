@@ -824,7 +824,7 @@ tt.addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
 </style>
 
 <style id="os-mobile">
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%;overflow-x:clip}
 img{max-width:100%}
 .logo span{font-size:clamp(17px,4.4vw,24px);white-space:nowrap}
 #sArt img{height:min(62vh,520px);width:auto;max-width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px -20px rgba(0,0,0,.3)}
@@ -842,7 +842,8 @@ footer{overflow:hidden}
  .bn-nav{position:relative;bottom:auto;padding-block:6px 18px;justify-content:space-between}
 }
 @media(max-width:760px){
- .sticky{align-items:flex-start;padding-top:76px}
+ .story{height:330vh}
+ .sticky{align-items:flex-start;padding-top:76px;height:100svh}
  .sgrid{gap:8px}
  .steps{min-height:280px}
  .stp h2{font-size:clamp(28px,8vw,40px);margin:6px 0 10px}
