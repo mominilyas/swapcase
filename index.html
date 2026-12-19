@@ -449,6 +449,37 @@ const P=[
  {id:17,img:['p-cooler.webp'],n:'Memo CX08 Pro Mobile Cooler',g:['Acc'],k:'acc',t:'cooler',pat:'clip',p:4299,o:4999,col:c('blk'),r:17,d:'Clip-on phone cooler that keeps your phone from overheating during long gaming sessions and fast charging.'},
  {id:18,img:['p-cooler.webp'],n:'Memo CX08 Magnetic Cooling Fan',g:['Acc'],k:'acc',t:'cooler',pat:'mag',p:3500,o:4299,col:c('blk'),r:18,d:'Magnetic cooling fan that snaps onto MagSafe iPhones, with no clip to adjust.'}
 ];
+// ---------- products from the Google Sheet ----------
+const SHEET_API='https://script.google.com/macros/s/AKfycbzK2T23WiwZjNlUjMtA7gVVYj51owo2-b_y1tsufKzZX5-ky33VYA-Ljmnu42hyX2o69w/exec';
+const CATS={'covers':['Covers','case','case'],'earbuds':['Earbuds','audio','pods'],'screen protectors':['Protect','protect','priv'],'camera lens':['Lens','lens','lens'],'accessories':['Acc','acc','cooler']};
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const urls=s=>String(s||'').split(',').map(u=>u.trim()).filter(u=>/^https:\/\/[^\s"'<>()]+$/.test(u));
+function applySheet(rows){
+ if(!Array.isArray(rows)||!rows.length)return false;
+ const seen=new Set();
+ rows.forEach(r=>{
+  const id=parseInt(r['ID'],10),cat=CATS[String(r['Category']||'').trim().toLowerCase()],price=parseFloat(String(r['Price (Rs)']).replace(/[^\d.]/g,''));
+  if(!(id>0)||!cat||!(price>0)||!String(r['Name']||'').trim())return;
+  seen.add(id);
+  const col=String(r['Colours']||'').split(',').map(x=>x.split(':').map(y=>y.trim())).filter(x=>x[0]&&/^#[0-9a-f]{3,8}$/i.test(x[1])).map(([a,b])=>[esc(a),b]);
+  const fits=String(r['Fits']||'').toLowerCase(),[t,pat]=String(r['Style']||'').split(':').map(x=>x.trim());
+  const img=urls(r['Photo links']),gal=urls(r['Extra photo links']);
+  const old=parseFloat(String(r['Old price (Rs)']).replace(/[^\d.]/g,''));
+  const o={id,n:esc(r['Name']),g:[cat[0]],k:cat[1],t:/^(case|lens|priv|pods|cooler)$/.test(t||'')?t:cat[2],p:price,col:col.length?col:[['Default','#1d1e23']],
+   r:parseFloat(r['Sort order'])||99,d:esc(r['Description']),cu:!/^y/i.test(r['Show on site']||'yes')};
+  if(/^[a-z]+$/.test(pat||''))o.pat=pat;
+  if(fits.includes('17'))o.m='i17';else if(fits.includes('iphone'))o.m='iPhone';
+  if(old>price)o.o=old;
+  if(/^(hot|new|bestseller)$/i.test(r['Badge']||''))o.b=r['Badge'][0].toUpperCase()+r['Badge'].slice(1).toLowerCase();
+  if(/^y/i.test(r['Price starts from']||''))o.f=1;
+  if(img.length)o.img=img;if(gal.length)o.gal=gal;
+  const k=P.findIndex(x=>x.id===id);if(k>=0)P[k]=o;else P.push(o);
+ });
+ P.forEach(p=>{if(!seen.has(p.id))p.cu=true});
+ return true;
+}
+try{applySheet(JSON.parse(localStorage.getItem('os_sheet')||'[]'))}catch(e){}
+
 
 // ---------- product art ----------
 const cams=(m,x)=>{
@@ -629,6 +660,7 @@ function checkout(){
   const lines=cart.map(x=>{const p=P.find(q=>q.id===x.id);return `• ${x.q} × ${p.n}${x.model?' ('+x.model+')':''}${p.col.length>1?' – '+p.col[x.ci][0]:''} – ${rs(p.p*x.q)}`}).join('\n');
   const msg=`New order ${no}\n\n${lines}\n\nSubtotal: ${rs(T.sub)}\nDelivery: ${T.ship?rs(T.ship):'Free'}\nTotal: ${rs(T.tot)}\n\nName: ${F.get('nm')}\nPhone: ${F.get('ph')}\nCity: ${F.get('ct')}\nAddress: ${F.get('ad')}${F.get('em')?'\nEmail: '+F.get('em'):''}\nPayment: ${F.get('pay')}`;
   const url='https://wa.me/923399820339?text='+encodeURIComponent(msg);
+  if(SHEET_API)try{fetch(SHEET_API,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({no,name:F.get('nm'),phone:F.get('ph'),city:F.get('ct'),address:F.get('ad'),email:F.get('em')||'',payment:F.get('pay'),items:lines.replace(/<[^>]*>/g,''),subtotal:T.sub,delivery:T.ship,total:T.tot})})}catch(e){}
   cart=[];save('vt_cart',cart);badges();
   $('#cBox').innerHTML=`<button class="ib x" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="done"><div class="ok"><svg class="ico" viewBox="0 0 24 24" style="width:34px;height:34px"><path d="m5 12 5 5 9-10"/></svg></div><h3 style="font-size:28px">One last step</h3><p style="color:var(--mut);max-width:44ch;margin:10px auto 22px">Tap below to send order <b>${no}</b> to us on WhatsApp. We’ll confirm your order and delivery there.</p><a class="btn" style="background:#25d366;color:#fff" href="${url}">Send order on WhatsApp</a><p class="note">WhatsApp: +92 339 9820339</p></div>`;
  });
@@ -720,6 +752,7 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScrol
 addEventListener('resize',onScroll);
 
 badges();grid();onScroll();bgo(0);
+if(SHEET_API)fetch(SHEET_API).then(r=>r.json()).then(d=>{if(applySheet(d.products)){try{localStorage.setItem('os_sheet',JSON.stringify(d.products))}catch(e){}cart=cart.filter(x=>P.some(p=>p.id===x.id));badges();grid()}}).catch(()=>{});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 }
