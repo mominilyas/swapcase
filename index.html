@@ -232,6 +232,11 @@ body.hdhid .top .tsr{opacity:1;transform:none;pointer-events:auto}
  .hot .go{height:32px!important;padding:0 12px!important;font-size:12.5px!important}
  .hot p{display:none}
 }
+</style><style id="os-ctl">
+.btn2 .add.buy{font-size:10.5px!important;letter-spacing:0!important;padding:0 4px!important;overflow:hidden;text-overflow:clip}
+@media(max-width:380px){.btn2 .add.buy{font-size:10px!important}}
+.bn-t p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bn-a svg{height:min(60vh,420px);width:auto}
 </style></head>
 <body>
 <div id="intro" aria-hidden="true"><div class="in2"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span><i>ordershorder<b>.shop</b></i></span></div><p class="slg">&#128722; <i>Order Karo Baki Ham Sambhal Len Gy</i> &#128230;&#10024;</p><div class="road"><span><svg class="mas" viewBox="0 0 44 44" aria-hidden="true"><g class="lg1"><rect x="14" y="32" width="4.5" height="9" rx="2.2" fill="#141414"/></g><g class="lg2"><rect x="22" y="32" width="4.5" height="9" rx="2.2" fill="#141414"/></g><circle cx="20" cy="22" r="12.5" fill="#e2bd63" stroke="#8a6420" stroke-width="1.5"/><path d="M8.5 17a11.5 9 0 0 1 23 0z" fill="#141414"/><rect x="6" y="15.5" width="20" height="3" rx="1.5" fill="#141414"/><g class="eyes"><ellipse cx="16" cy="22.5" rx="2.2" ry="2.7" fill="#141414"/><ellipse cx="24.5" cy="22.5" rx="2.2" ry="2.7" fill="#141414"/><circle cx="16.7" cy="21.6" r=".8" fill="#fff"/><circle cx="25.2" cy="21.6" r=".8" fill="#fff"/></g><path d="M16.5 27.5q3.8 3 7.6 0" stroke="#141414" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="arm"><path d="M31 25l9-6" stroke="#8a6420" stroke-width="3.2" stroke-linecap="round"/><circle cx="40.5" cy="18.6" r="2" fill="#e2bd63" stroke="#8a6420"/></g></svg></span></div><div class="icn"><span>&#128666; Fast delivery</span><span>&#128181; Cash on delivery</span><span>&#9989; Checked by hand</span></div></div>
@@ -702,7 +707,7 @@ function applySheet(rows){
   if(/^(hot|new|bestseller)$/i.test(r['Badge']||''))o.b=r['Badge'][0].toUpperCase()+r['Badge'].slice(1).toLowerCase();
   if(/^y/i.test(r['Price starts from']||''))o.f=1;
   const br=String(r['Brands']||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);if(br.length)o.br=br.map(x=>x==='all brands'?'all':x);
-  if(img.length)o.img=img;if(gal.length)o.gal=gal;
+  if(img.length)o.img=img;if(gal.length)o.gal=gal;o.sh=String(r['Show on']||'').toLowerCase();o.bl=esc(String(r['Banner label']||'').trim());o.ro=seen.size;
   const k=P.findIndex(x=>x.id===id);if(k>=0)P[k]=o;else P.push(o);
  });
  P.forEach(p=>{if(!seen.has(p.id))p.cu=true});
@@ -777,7 +782,8 @@ const K=[['all','All types'],['case','Covers'],['audio','Earbuds'],['protect','S
 
 // device tiles
 const tileP=[[19,'Covers','iPhone covers','iPhone 11 – 17 Pro Max'],[9,'Earbuds','Earbuds','Pro & Pro 2'],[8,'Protect','Screen protectors','Privacy glass'],[7,'Lens','Camera lens','4 colours'],[17,'Acc','Accessories','Coolers & fans']];
-$('#hotg').innerHTML=[[19,'ripple-all.jpg'],[20,'puloka-black-pair.jpg']].map(([id,src])=>{const p=P.find(x=>x.id===id);return `<button class="hot rv" data-open="${id}"><div class="ph"><img src="${src}" alt="${p.n}" loading="lazy"></div><div class="tx"><span class="flame">Hot</span><h3>${p.n}</h3><div class="pr">${rs(p.p)} <s style="color:#6b6f78;font-weight:400;font-size:15px">${rs(p.o)}</s></div><div class="dots">${p.col.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div><span class="go">Choose colour & model</span></div></button>`}).join('');
+window.osHot=()=>{const H=P.filter(p=>!p.cu&&(p.sh||'').includes('hot right now')).sort((a,b)=>a.ro-b.ro);const L=H.length?H.slice(0,4).map(p=>[p.id,(p.gal&&p.gal[0])||(p.img&&p.img[0])||'']):[[19,'ripple-all.jpg'],[20,'puloka-black-pair.jpg']];
+ $('#hotg').innerHTML=L.map(([id,src])=>{const p=P.find(x=>x.id===id);if(!p)return'';return `<button class="hot rv in seen" data-open="${id}"><div class="ph">${src?`<img src="${src}" alt="${p.n}" loading="lazy">`:art(p)}</div><div class="tx"><span class="flame">Hot</span><h3>${p.n}</h3><div class="pr">${rs(p.p)} ${p.o?`<s style="color:#6b6f78;font-weight:400;font-size:15px">${rs(p.o)}</s>`:''}</div><div class="dots">${p.col.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div><span class="go">Choose colour & model</span></div></button>`}).join('')};osHot();
 $('#tiles').innerHTML=tileP.map(([id,g,n,s])=>{const p=P.find(x=>x.id===id);return `<button class="tile rv" data-go="${g}"><div class="a" style="${tint(p)}">${art(p)}</div>${n}<small>${s}</small></button>`}).join('');
 $('#chips').innerHTML=G.map(([v,l])=>`<button class="chip" data-g="${v}">${l}</button>`).join('');
 $('#cat').innerHTML=K.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
@@ -963,9 +969,13 @@ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();her
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---------- banner carousel ----------
-const bnS=[...document.querySelectorAll('.bn-s')],bnB=[...document.querySelectorAll('#bnDots button')],bn=$('.bn');let bi=0,bt;
+let bnS=[...document.querySelectorAll('.bn-s')],bnB=[...document.querySelectorAll('#bnDots button')];const bn=$('.bn');let bi=0,bt;
 function bgo(n){bi=(n+bnS.length)%bnS.length;bnS.forEach((e,k)=>{e.classList.toggle('on',k===bi);e.setAttribute('aria-hidden',k!==bi)});bnB.forEach((b,k)=>{b.setAttribute('aria-current',k===bi);const i=b.querySelector('i');i.replaceWith(i.cloneNode())});bn.style.background=bnS[bi].dataset.bg;clearTimeout(bt);if(!still)bt=setTimeout(()=>{if(!bn.classList.contains('paused'))bgo(bi+1);else bgo(bi)},6000)}
 bnB.forEach(b=>b.onclick=()=>bgo(+b.dataset.bn));
+window.osBanner=()=>{const L=P.filter(p=>!p.cu&&(p.sh||'').includes('top banner')).sort((a,b)=>a.ro-b.ro).slice(0,5);if(!L.length)return;const key=L.map(p=>p.id+'|'+p.bl+'|'+p.n+'|'+p.p+'|'+((p.gal||p.img||[])[0]||'')).join('~');if(key===window._bk)return;window._bk=key;const bgs=['#f8f2e4','#eef0f3','#f3ece2','#f6efe6','#eceee9'];
+ $('#bnTrack').innerHTML=L.map((p,k)=>{const src=(p.gal&&p.gal[0])||(p.img&&p.img[0]);return `<div class="bn-s${k?'':' on'}" data-bg="${bgs[k%5]}" aria-hidden="${k?'true':'false'}"><div class="wrap bn-g"><div class="bn-t">${p.bl?`<span class="bn-k">${p.bl}</span>`:''}<h1>${p.n}</h1><p>${p.d}</p><div class="bn-pr">${rs(p.p)}${p.o?` <s>${rs(p.o)}</s>`:''}</div><div class="hbtns"><button class="btn acc" data-open="${p.id}">Shop now</button><a class="btn" href="#shop">View all products</a></div></div><div class="bn-a">${src?`<img src="${src}" alt="${p.n}">`:art(p)}</div></div></div>`}).join('');
+ $('#bnDots').innerHTML=L.map((p,k)=>`<button aria-label="Slide ${k+1}" aria-current="${!k}" data-bn="${k}"><i></i></button>`).join('');
+ bnS=[...document.querySelectorAll('.bn-s')];bnB=[...document.querySelectorAll('#bnDots button')];bnB.forEach(b=>b.onclick=()=>bgo(+b.dataset.bn));bgo(0)};try{osBanner()}catch(e){}
 $('#bnPrev').onclick=()=>bgo(bi-1);$('#bnNext').onclick=()=>bgo(bi+1);
 bn.addEventListener('pointerenter',()=>bn.classList.add('paused'));bn.addEventListener('pointerleave',()=>bn.classList.remove('paused'));
 bn.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')bgo(bi-1);if(e.key==='ArrowRight')bgo(bi+1)});
@@ -1007,7 +1017,7 @@ function applySettings(s){
  const pm=payList();const xp=document.querySelector('#contact .xpay');if(xp)xp.innerHTML=pm.map(x=>`<span>${esc(x)}</span>`).join('');
 }
 try{applySettings(JSON.parse(localStorage.getItem('os_set')||'null'))}catch(e){}
-if(SHEET_API)fetch(SHEET_API).then(r=>r.json()).then(d=>{if(d&&d.settings){applySettings(d.settings);try{localStorage.setItem('os_set',JSON.stringify(d.settings))}catch(e){}}if(applySheet(d.products)){try{localStorage.setItem('os_sheet',JSON.stringify(d.products))}catch(e){}cart=cart.filter(x=>P.some(p=>p.id===x.id));badges();grid();window.osRows&&osRows()}}).catch(()=>{});
+if(SHEET_API)fetch(SHEET_API).then(r=>r.json()).then(d=>{if(d&&d.settings){applySettings(d.settings);try{localStorage.setItem('os_set',JSON.stringify(d.settings))}catch(e){}}if(applySheet(d.products)){try{localStorage.setItem('os_sheet',JSON.stringify(d.products))}catch(e){}cart=cart.filter(x=>P.some(p=>p.id===x.id));badges();grid();window.osRows&&osRows();window.osHot&&osHot();window.osBanner&&osBanner()}}).catch(()=>{});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 {const X={P:()=>P,art:()=>art,tint:()=>tint,rs:()=>rs,M:()=>M,st:()=>st,grid:()=>grid,openP:()=>openP,addCart:()=>addCart,checkout:()=>checkout,go:()=>go,G:()=>G,K:()=>K,save:()=>save,badges:()=>badges,toast:()=>toast,cart:()=>cart,applySheet:()=>applySheet,wish:()=>wish};for(const k in X)if(!(k in window))Object.defineProperty(window,k,{get:X[k],configurable:true});}
 }
@@ -1264,7 +1274,8 @@ footer .logo span{color:#fff!important}
   <div class="row"><div class="pr">${p.f?'<small style="font-weight:500">From </small>':''}${rs(p.p)}${p.o?`<s>${rs(p.o)}</s>`:''}</div></div>
   <div class="btn2"><button class="cic hw" data-wish="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="Add to favourites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add buy" data-buy="${p.id}">Buy now</button><button class="cic cc" data-${p.m?'open':'quick'}="${p.id}" aria-label="Add to cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/></svg><b>+</b></button></div></article>`};
  const live=()=>P.filter(p=>!p.cu);
- const ROWS_A=[['Top sellers',()=>live().filter(p=>p.b==='Bestseller'||p.b==='Hot'),'All'],['New arrivals',()=>live().slice().sort((a,b)=>(b.b==='New')-(a.b==='New')||b.id-a.id),'All']];
+ const tg=t=>live().filter(p=>(p.sh||'').includes(t)).sort((a,b)=>a.ro-b.ro);
+ const ROWS_A=[['Top sellers',()=>{const L=tg('top sellers');return L.length?L:live().filter(p=>p.b==='Bestseller'||p.b==='Hot')},'All'],['New arrivals',()=>{const L=tg('new arrivals');return L.length?L:live().slice().sort((a,b)=>(b.b==='New')-(a.b==='New')||b.id-a.id)},'All']];
  const ROWS_B=[['iPhone covers',()=>live().filter(p=>p.g.includes('Covers')),'Covers'],['Earbuds and headphones',()=>live().filter(p=>p.g.includes('Earbuds')),'Earbuds'],['Smartwatches',()=>live().filter(p=>p.g.includes('Watch')),'Watch'],['Power banks and chargers',()=>live().filter(p=>p.g.includes('Power')),'Power'],['Cables and adapters',()=>live().filter(p=>p.g.includes('Cable')),'Cable'],['Protection and accessories',()=>live().filter(p=>['Protect','Lens','Acc'].some(g=>p.g.includes(g))),'All']];
  const draw=(el,rows)=>{if(!el)return;el.innerHTML=rows.map(([t,f,g])=>{const L=f().slice(0,6);if(!L.length)return'';return `<section class="xrow wrap"><div class="xh"><h2>${t}</h2><small>Checked before dispatch, cash on delivery</small><a href="#shop" data-go="${g}">View all</a></div><div class="track">${L.map(card).join('')}</div><div class="xmore"><a class="xpill" href="#shop" data-go="${g}">View all</a></div></section>`}).join('')};
  window.osRows=()=>{if(xc)xc.innerHTML=CATS.map(([g,n,img])=>`<button class="xcat" data-go="${g}"><i>${g==='Brands'?'<svg viewBox="0 0 40 40"><rect x="12" y="4" width="16" height="32" rx="4" fill="#111"/><rect x="14" y="8" width="12" height="22" rx="1.5" fill="#c9a227"/></svg>':img?`<img src="${img}" alt="" loading="lazy">`:(()=>{const p=P.find(x=>x.g.includes(g)&&!x.cu);return p?art(p):''})()}</i><span>${n}</span></button>`).join('');draw(document.getElementById('xrowsA'),ROWS_A);draw(document.getElementById('xrowsB'),ROWS_B)};
