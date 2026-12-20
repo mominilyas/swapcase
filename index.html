@@ -207,15 +207,12 @@ header .menu{display:grid!important;order:25}
 @media (prefers-reduced-motion:reduce){.tann .tm{animation:none!important;padding-left:0}}
 </style><style id="os-pin">
 .top{position:sticky!important;top:0;z-index:45}
-header{position:sticky!important;top:34px;z-index:40;transition:transform .42s cubic-bezier(.22,.8,.24,1);will-change:transform;backface-visibility:hidden;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:translate3d(0,0,0)}
-header.hid{transform:translate3d(0,-100%,0)}
-.top{transform:translate3d(0,0,0)}
+header{position:relative!important;top:auto!important;transform:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .top .tsr{position:absolute;right:6px;top:50%;z-index:3;width:28px;height:28px;margin-top:-14px;border:0;border-radius:50%;background:#e2bd63;display:grid;place-items:center;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 0 0 6px var(--ink,#111)}
 .top .tsr svg{width:15px;height:15px;fill:none;stroke:#111;stroke-width:2.4;stroke-linecap:round}
 body.hdhid .top .tsr{opacity:1;transform:none;pointer-events:auto}
 @media(min-width:768px){.top .tsr{right:max(14px,calc((100vw - 1240px)/2 + 16px))}}
 @media(max-width:767px){.top .tsr{width:22px;height:22px;margin-top:-11px}.top .tsr svg{width:12px;height:12px}}
-@media(max-width:767px){header{top:26px}}
 </style></head>
 <body>
 <div id="intro" aria-hidden="true"><div class="in2"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span><i>ordershorder<b>.shop</b></i></span></div><p class="slg">&#128722; <i>Order Karo Baki Ham Sambhal Len Gy</i> &#128230;&#10024;</p><div class="road"><span><svg class="mas" viewBox="0 0 44 44" aria-hidden="true"><g class="lg1"><rect x="14" y="32" width="4.5" height="9" rx="2.2" fill="#141414"/></g><g class="lg2"><rect x="22" y="32" width="4.5" height="9" rx="2.2" fill="#141414"/></g><circle cx="20" cy="22" r="12.5" fill="#e2bd63" stroke="#8a6420" stroke-width="1.5"/><path d="M8.5 17a11.5 9 0 0 1 23 0z" fill="#141414"/><rect x="6" y="15.5" width="20" height="3" rx="1.5" fill="#141414"/><g class="eyes"><ellipse cx="16" cy="22.5" rx="2.2" ry="2.7" fill="#141414"/><ellipse cx="24.5" cy="22.5" rx="2.2" ry="2.7" fill="#141414"/><circle cx="16.7" cy="21.6" r=".8" fill="#fff"/><circle cx="25.2" cy="21.6" r=".8" fill="#fff"/></g><path d="M16.5 27.5q3.8 3 7.6 0" stroke="#141414" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="arm"><path d="M31 25l9-6" stroke="#8a6420" stroke-width="3.2" stroke-linecap="round"/><circle cx="40.5" cy="18.6" r="2" fill="#e2bd63" stroke="#8a6420"/></g></svg></span></div><div class="icn"><span>&#128666; Fast delivery</span><span>&#128181; Cash on delivery</span><span>&#9989; Checked by hand</span></div></div>
@@ -1318,17 +1315,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(
 </script><script>
 (function(){var hd=document.querySelector('header'),mn=document.getElementById('mnav'),tp=document.querySelector('.top');if(!hd)return;var last=scrollY,tk=false;
  if(tp){var b=document.createElement('button');b.className='tsr';b.type='button';b.setAttribute('aria-label','Search products');b.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';tp.appendChild(b);
-  b.addEventListener('click',function(){hd.classList.remove('hid');document.body.classList.remove('hdhid');last=scrollY;var q=document.getElementById('q');if(q)setTimeout(function(){q.focus({preventScroll:true})},50)});}
- new MutationObserver(function(){document.body.classList.toggle('hdhid',hd.classList.contains('hid'))}).observe(hd,{attributes:true,attributeFilter:['class']});
- var acc=0,dir=0;
- function show(v){if(v)hd.classList.remove('hid');else hd.classList.add('hid')}
- addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
-  if(y<0||y>max){last=Math.max(0,Math.min(y,max));return}
-  var dy=y-last;last=y;if(!dy)return;
-  if(mn&&mn.classList.contains('on')||document.activeElement&&hd.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'){show(true);acc=0;return}
-  if(y<hd.offsetHeight+40){show(true);acc=0;return}
-  var d=dy>0?1:-1;if(d!==dir){dir=d;acc=0}acc+=Math.abs(dy);
-  if(dir>0&&acc>24)show(false);else if(dir<0&&acc>36)show(true);});},{passive:true});
+  b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});var q=document.getElementById('q');if(q)setTimeout(function(){q.focus({preventScroll:true})},450)});}
+
+ addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;document.body.classList.toggle('hdhid',hd.getBoundingClientRect().bottom<(tp?tp.offsetHeight:0)+4)})},{passive:true});
 })();
 </script></body>
 </html>
