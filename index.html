@@ -119,9 +119,81 @@ header .hd{flex-wrap:wrap}
 @media(max-width:767px){.bgrid{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}.bgrid .bt{height:64px}.bt img.wm{width:76px;height:28px}.bt img.ic{height:24px}.bt span{font-size:15px!important}}
 .bn-pr s{white-space:nowrap}
 @media(max-width:767px){.xtrust div{padding:8px 4px!important}.xtrust span{flex-basis:26px!important;width:26px!important;height:26px!important;font-size:13px!important}.xtrust small{font-size:10px!important}}
-</style><style id="os-nocats">header nav.main{display:none!important}.xcats{display:block!important}.xprice h2{margin:0 0 18px!important;line-height:1.2}@media(max-width:767px){header .hd{height:auto!important;min-height:62px;padding-bottom:10px!important}.xcats{padding-top:10px!important}}</style><style id="os-co">@media(max-width:767px){#cBox.co{grid-template-columns:1fr!important;max-height:92vh;overflow:auto}#cBox .sum{border-radius:0 0 18px 18px}}</style></head>
+</style><style id="os-nocats">header nav.main{display:none!important}.xcats{display:block!important}.xprice h2{margin:0 0 18px!important;line-height:1.2}@media(max-width:767px){header .hd{height:auto!important;min-height:62px;padding-bottom:10px!important}.xcats{padding-top:10px!important}}</style><style id="os-co">@media(max-width:767px){#cBox.co{grid-template-columns:1fr!important;max-height:92vh;overflow:auto}#cBox .sum{border-radius:0 0 18px 18px}}</style><style id="os-slogan">
+#intro{background:radial-gradient(circle at 50% 38%,#fffaf0 0,#f6ecd8 55%,#ead9b5 100%)!important;grid-auto-flow:row;align-content:center;justify-items:center;gap:16px;padding:20px;text-align:center}
+#intro .in2{color:#141414!important}#intro b{color:#b8892e!important}#intro img{box-shadow:0 10px 40px rgba(184,137,46,.35)!important}
+#intro .slg{margin:0;font:700 clamp(17px,4.2vw,26px)/1.3 Poppins,Inter,sans-serif;color:#141414;opacity:0;animation:slg .7s .55s cubic-bezier(.2,.8,.2,1) forwards}
+#intro .slg i{font-style:normal;background:linear-gradient(90deg,#141414,#8a6420);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:underline 3px #c9a227;text-underline-offset:6px}
+#intro .icn{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;opacity:0;animation:slg .7s .9s ease forwards}
+#intro .icn span{background:#fff;border:1px solid #e8dcc2;border-radius:999px;padding:6px 12px;font:600 12.5px Poppins,Inter,sans-serif;color:#141414}
+@keyframes slg{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.top{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;text-align:center}
+.top .tsl{font:700 13.5px Poppins,Inter,sans-serif;color:#e2bd63;letter-spacing:.01em}.top .tsl i{font-style:normal}
+@media(max-width:767px){.top{gap:2px}.top .tsl{font-size:13px;width:100%}.top .tann{font-size:11px;opacity:.85}}
+</style><style id="os-anim">
+/* ticker top bar */
+.top{position:relative;height:34px;padding:0!important;overflow:hidden;display:block!important}
+.top>.tsl,.top>.tann{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:tkA 9s infinite}
+.top>.tann{animation-name:tkB;font-size:12.5px}
+@keyframes tkA{0%,46%{transform:none;opacity:1}50%,96%{transform:translateY(-100%);opacity:0}100%{transform:none;opacity:1}}
+@keyframes tkB{0%,46%{transform:translateY(100%);opacity:0}50%,96%{transform:none;opacity:1}100%{transform:translateY(100%);opacity:0}}
+.top .tsl{font:700 14px Poppins,Inter,sans-serif!important;color:#e2bd63}
+.tsl .rider{display:inline-block;animation:ride 9s infinite;line-height:0}
+@keyframes ride{0%{transform:translateX(-140px)}9%,100%{transform:none}}
+.mas{width:22px;height:22px;overflow:visible;vertical-align:middle}
+.mas .eyes{transform-box:fill-box;transform-origin:center;animation:blink 3.2s infinite}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+.mas .arm{transform-box:view-box;transform-origin:31px 25px;animation:point .7s ease-in-out infinite alternate}
+@keyframes point{from{transform:rotate(18deg)}to{transform:rotate(-14deg)}}
+.mas .lg1,.mas .lg2{transform-box:view-box;transform-origin:20px 32px;animation:step .32s infinite alternate}.mas .lg2{animation-direction:alternate-reverse}
+@keyframes step{from{transform:rotate(14deg)}to{transform:rotate(-14deg)}}
+.tsl .w{display:inline-block;opacity:0;animation:wd 9s infinite;animation-delay:calc(.35s + var(--i)*.12s)}
+@keyframes wd{0%{opacity:0;transform:translateY(-12px) rotate(-10deg)}5%{opacity:1;transform:translateY(2px)}7%,44%{opacity:1;transform:none}48%,100%{opacity:0}}
+.tsl .spark{display:inline-block;animation:spk 1.6s infinite}
+@keyframes spk{50%{transform:scale(1.35) rotate(20deg)}}
+@media(max-width:767px){.top{height:26px}.top .tsl{font-size:11.5px!important;width:auto;gap:4px}.top>.tann{font-size:10.5px}.top .mas{width:18px;height:18px}}
+@media (prefers-reduced-motion:reduce){.top>.tsl,.top>.tann,.tsl .w,.tsl .rider{animation:none!important;opacity:1}.top>.tann{display:none}}
+/* intro rider */
+#intro .road{width:min(320px,80vw);height:30px;border-bottom:2px dashed #c9a227;position:relative;overflow:hidden;opacity:0;animation:slg .4s .5s forwards}
+#intro .road{height:52px}#intro .road span{position:absolute;bottom:0;left:0;line-height:0;animation:drive 1.4s .6s cubic-bezier(.3,.7,.3,1) both}#intro .mas{width:46px;height:46px}
+@keyframes drive{from{left:-50px}to{left:calc(50% - 23px)}}
+/* order journey */
+.xjrn{background:linear-gradient(180deg,#faf8f3,#f4ecdc);padding:46px 0 52px;margin-top:30px;border-top:1px solid #ece3d1}
+.xjrn h2{text-align:center;font-size:clamp(22px,4vw,30px);margin:0 0 6px}.jsub{text-align:center;color:#555;margin:0 0 30px;font-size:14.5px}.jsub b{color:#8a6420}
+.jt{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.jline{position:absolute;left:8%;right:8%;top:27px;height:4px;border-radius:4px;background:#e6dbc4}
+.jfill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:linear-gradient(90deg,#e2bd63,#b8892e);transition:width 4.2s linear}
+.jtruck{position:absolute;top:-24px;left:0;font-size:26px;font-style:normal;transform:translateX(-50%) scaleX(-1);transition:left 4.2s linear}
+.xjrn.go .jfill{width:100%}.xjrn.go .jtruck{left:100%}
+.js{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.45;transition:opacity .4s,transform .4s}
+.js span{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#fff;border:2px solid #e6dbc4;box-shadow:0 4px 14px rgba(0,0,0,.05);transition:border-color .4s,background .4s,transform .4s}
+.js b{font:700 13.5px Poppins,Inter,sans-serif}.js small{font-size:11.5px;color:#666;line-height:1.35}
+.js.on{opacity:1}.js.on span{border-color:#c9a227;background:#fff7e2;transform:scale(1.08)}
+@media(max-width:767px){
+ .jt{grid-template-columns:1fr;gap:18px;padding-left:70px}
+ .jline{left:27px;right:auto;top:20px;bottom:20px;width:4px;height:auto}
+ .jfill{width:4px!important;height:0;transition:height 4.2s linear}.xjrn.go .jfill{height:100%}
+ .jtruck{left:29px;top:0;transform:translate(-50%,-50%) scaleX(-1);transition:top 4.2s linear;z-index:2}.xjrn.go .jtruck{left:29px;top:100%}
+ .js{display:grid;grid-template-columns:54px 1fr;column-gap:14px;align-items:center;text-align:left;margin-left:-70px}.js span{grid-row:1/3;height:54px;width:54px}.js b{align-self:end}.js small{align-self:start}
+}
+</style><style id="os-menu">
+.xstrip{display:none!important}
+header .menu{display:grid!important;order:25}
+#mnav #q2{display:none}
+.mnav .mh{font:700 11px Poppins,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b8892e;margin:12px 0 2px}
+.mnav a{font-size:14.5px}
+@media(min-width:768px){.mnav.on{position:absolute;top:100%;right:max(16px,calc((100vw - 1240px)/2 + 16px));left:auto;width:320px;max-height:80vh;overflow:auto;background:#fff;border:1px solid #ece3d1;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.12);padding:6px 18px 14px;z-index:60}}
+@media(max-width:767px){.mnav.on{max-height:70vh;overflow:auto}}
+</style><style id="os-bnnav">
+.bn-arw{display:none!important}
+.bn-nav{position:static!important;bottom:auto!important;justify-content:center!important;padding:4px 0 10px!important;gap:0!important}
+.bn-dots{gap:2px}.bn-dots button{width:30px;height:24px}.bn-dots i{width:22px}
+.bn{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.bn.drag{cursor:grabbing}
+.bn img{-webkit-user-drag:none}
+</style></head>
 <body>
-<div id="intro" aria-hidden="true"><div class="in2"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span><i>ordershorder<b>.shop</b></i></span></div></div>
+<div id="intro" aria-hidden="true"><div class="in2"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span><i>ordershorder<b>.shop</b></i></span></div><p class="slg">&#128722; <i>Order Karo Baki Ham Sambhal Len Gy</i> &#128230;&#10024;</p><div class="road"><span><svg class="mas" viewBox="0 0 44 44" aria-hidden="true"><g class="lg1"><rect x="14" y="32" width="4.5" height="9" rx="2.2" fill="#141414"/></g><g class="lg2"><rect x="22" y="32" width="4.5" height="9" rx="2.2" fill="#141414"/></g><circle cx="20" cy="22" r="12.5" fill="#e2bd63" stroke="#8a6420" stroke-width="1.5"/><path d="M8.5 17a11.5 9 0 0 1 23 0z" fill="#141414"/><rect x="6" y="15.5" width="20" height="3" rx="1.5" fill="#141414"/><g class="eyes"><ellipse cx="16" cy="22.5" rx="2.2" ry="2.7" fill="#141414"/><ellipse cx="24.5" cy="22.5" rx="2.2" ry="2.7" fill="#141414"/><circle cx="16.7" cy="21.6" r=".8" fill="#fff"/><circle cx="25.2" cy="21.6" r=".8" fill="#fff"/></g><path d="M16.5 27.5q3.8 3 7.6 0" stroke="#141414" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="arm"><path d="M31 25l9-6" stroke="#8a6420" stroke-width="3.2" stroke-linecap="round"/><circle cx="40.5" cy="18.6" r="2" fill="#e2bd63" stroke="#8a6420"/></g></svg></span></div><div class="icn"><span>&#128666; Fast delivery</span><span>&#128181; Cash on delivery</span><span>&#9989; Checked by hand</span></div></div>
 
 <style>
 .top{background:var(--ink);color:var(--bg);font-size:13.5px;text-align:center;padding:8px 16px}
@@ -151,8 +223,8 @@ nav.main a:hover{background:var(--card)}
 .mnav input{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px;margin-bottom:6px}
 </style>
 <div id="prog"></div>
-<div class="xstrip"><div class="wrap"><span><a href="https://wa.me/923399820339">WhatsApp +92 339 9820339</a> · Hall Road, Lahore</span><span class="soc"><a href="#contact">Facebook</a><a href="#contact">Instagram</a><a href="#contact">YouTube</a></span></div></div>
-<div class="top">Free shipping on orders above Rs 1,000 · 7-day free returns · Order on WhatsApp <b>+92 339 9820339</b></div>
+<div class="xstrip"><div class="wrap"><span><a href="https://wa.me/923399820339">WhatsApp +92 339 9820339</a> · Hall Road, Lahore</span><span class="soc xpg"><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></span><span class="soc"><a href="#contact">Facebook</a><a href="#contact">Instagram</a><a href="#contact">YouTube</a></span></div></div>
+<div class="top"><b class="tsl">&#128722; <i>Order Karo Baki Ham Sambhal Len Gy</i> &#10024;</b><span class="tann">Free shipping on orders above Rs 1,000 · 7-day free returns · Order on WhatsApp <b>+92 339 9820339</b></span></div>
 <header>
  <div class="wrap hd">
   <button class="ib menu" id="menuBtn" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -166,7 +238,8 @@ nav.main a:hover{background:var(--card)}
  </div>
  <div class="wrap mnav" id="mnav">
   <input id="q2" type="search" placeholder="Search products" aria-label="Search products">
-  <a href="#shop" data-go="Covers">Phone covers</a><a href="#shop" data-go="Earbuds">Earbuds</a><a href="#shop" data-go="Watch">Smartwatches</a><a href="#shop" data-go="Power">Power banks</a><a href="#shop" data-go="Cable">Cables</a><a href="#brands">Phone brands</a><a href="#shop" data-go="Protect">Screen protectors</a><a href="#shop" data-go="Lens">Camera lens</a><a href="#shop" data-go="Acc">Accessories</a><a href="#contact">Contact</a>
+  <div class="mh">Pages</div><a href="index.html">&#127968; Home</a><a href="about.html">&#128101; About us</a><a href="blog.html">&#128240; Blog</a><a href="shipping-returns.html">&#128666; Shipping & returns</a><a href="privacy.html">&#128274; Privacy policy</a><a href="contact.html">&#128222; Contact us</a><a href="https://wa.me/923399820339">&#128172; Order on WhatsApp</a>
+  <div class="mh">Shop</div><a href="#shop" data-go="Covers">Phone covers</a><a href="#shop" data-go="Earbuds">Earbuds & headphones</a><a href="#shop" data-go="Watch">Smartwatches</a><a href="#shop" data-go="Power">Power banks & chargers</a><a href="#shop" data-go="Cable">Cables & adapters</a><a href="#shop" data-go="Protect">Screen protectors</a><a href="#shop" data-go="Lens">Camera lens</a><a href="#shop" data-go="Acc">Accessories</a><a href="#brands">Shop by phone brand</a>
  </div>
 </header>
 
@@ -427,12 +500,21 @@ footer p{opacity:.75;margin:0;max-width:36ch}
  </div>
 </section>
 <section class="xstore wrap" id="visit"><div><h2>Order from Lahore, delivered across Pakistan</h2><p>We ship from Hall Road, Hassan Center, Lahore. Order on the site or on WhatsApp, and we confirm every order with you before it ships.</p></div><div class="btns"><a class="btn acc" href="https://wa.me/923399820339">Chat on WhatsApp</a><a class="btn" href="#shop">Browse all products</a></div></section>
+<section class="xjrn" id="journey"><div class="wrap"><h2>How your order reaches you</h2><p class="jsub"><b>Order Karo Baki Ham Sambhal Len Gy.</b> Here is what happens after you order.</p>
+<div class="jt"><div class="jline"><b class="jfill"></b><i class="jtruck">&#128666;</i></div>
+<div class="js"><span>&#128722;</span><b>Order placed</b><small>On the website or WhatsApp</small></div>
+<div class="js"><span>&#9989;</span><b>Confirmed</b><small>We confirm it with you on WhatsApp</small></div>
+<div class="js"><span>&#128230;</span><b>Checked and packed</b><small>Tested and packed in Lahore</small></div>
+<div class="js"><span>&#127981;</span><b>Courier hub</b><small>Handed to the courier with tracking</small></div>
+<div class="js"><span>&#128739;</span><b>On the way</b><small>City to city, straight to you</small></div>
+<div class="js"><span>&#127968;</span><b>Delivered</b><small>Pay cash at your door</small></div>
+</div></div></section>
 <footer>
  <div class="wrap">
   <div class="fg">
    <div><a class="logo" href="#top"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span>ordershorder<b>.shop</b></span></a><p>Premium phone accessories. Covers, earbuds, screen protectors and camera lenses, shipped across Pakistan from Hall Road, Lahore.</p></div>
    <div><h4>Shop</h4><a href="#shop" data-go="Covers">Phone covers</a><a href="#shop" data-go="Earbuds">Earbuds</a><a href="#shop" data-go="Watch">Smartwatches</a><a href="#shop" data-go="Power">Power banks</a><a href="#shop" data-go="Cable">Cables</a><a href="#shop" data-go="Protect">Screen protectors</a><a href="#shop" data-go="Lens">Camera lens</a><a href="#shop" data-go="Acc">Accessories</a></div>
-   <div><h4>Help</h4><a href="https://wa.me/923399820339">Track my order</a><a href="#shop">Shipping: free above Rs 1,000</a><a href="#shop">7-day return & refund</a><a href="#shop">Privacy policy</a></div>
+   <div><h4>Help</h4><a href="https://wa.me/923399820339">Track my order</a><a href="shipping-returns.html#shipping">Shipping & delivery</a><a href="shipping-returns.html#returns">7-day returns & refunds</a><a href="privacy.html">Privacy policy</a><a href="about.html">About us</a><a href="blog.html">Blog</a><a href="contact.html">Contact us</a></div>
    <div id="contact"><h4>Contact</h4><a href="https://wa.me/923399820339">WhatsApp: +92 339 9820339</a><a href="#contact">Hall Road, Hassan Center, Lahore</a><a href="#contact">Facebook · Instagram · YouTube</a><div class="xpay"><span>Cash on delivery</span><span>Bank transfer</span><span>JazzCash</span><span>Easypaisa</span></div></div>
   </div>
   <div class="fb"><span>© 2026 Ordershorder.shop. All rights reserved.</span><span>Prices in Pakistani rupees</span></div>
@@ -875,10 +957,10 @@ function applySettings(s){
  const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
  ns.forEach(n=>{if(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('script,style'))return;let t=n.nodeValue;const o=t;rep.forEach(([a,b])=>{if(a&&b&&a!==b)t=t.split(a).join(b)});if(t!==o)n.nodeValue=t});
  if(ph)SNOW.phone=ph;if(ad)SNOW.addr=ad;SNOW.free=fr;
- const top=document.querySelector('.top');const an=String(s.announcement||'').trim();if(top&&an)top.textContent=an;
+ const sl=String(s.slogan||'').trim();if(sl)document.querySelectorAll('.tsl i,#intro .slg i').forEach(e=>e.textContent=sl);const top=document.querySelector('.top .tann');const an=String(s.announcement||'').trim();if(top&&an)top.textContent=an;
  const ok=u=>/^https:\/\/[^\s"'<>]+$/i.test(String(u||'').trim());
  const links=[['Facebook',s.facebook],['Instagram',s.instagram],['YouTube',s.youtube],['TikTok',s.tiktok]].filter(([k,u])=>ok(u)).map(([k,u])=>`<a href="${esc(String(u).trim())}" target="_blank" rel="noopener">${k}</a>`);
- const soc=document.querySelector('.xstrip .soc');if(soc)soc.innerHTML=links.join('');
+ const soc=document.querySelector('.xstrip .soc:not(.xpg)');if(soc)soc.innerHTML=links.join('');
  document.querySelectorAll('#contact a').forEach(a=>{if(/Facebook/.test(a.textContent)&&!/^https?:/.test(a.getAttribute('href')||'')){const sp=document.createElement('span');sp.className='xsoc';a.replaceWith(sp)}});
  document.querySelectorAll('#contact .xsoc').forEach(sp=>{sp.innerHTML=links.join(' · ');sp.style.display=links.length?'':'none'});
  const pm=payList();const xp=document.querySelector('#contact .xpay');if(xp)xp.innerHTML=pm.map(x=>`<span>${esc(x)}</span>`).join('');
@@ -1042,7 +1124,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // intro, once per visit
 const it=document.getElementById('intro');
 let seen=false;try{seen=sessionStorage.getItem('os_intro')==='1'}catch(_){}
-if(RM||seen){it.remove()}else{try{sessionStorage.setItem('os_intro','1')}catch(_){};setTimeout(()=>{it.classList.add('out');setTimeout(()=>it.remove(),950)},1300)}
+if(RM||seen){it.remove()}else{try{sessionStorage.setItem('os_intro','1')}catch(_){};setTimeout(()=>{it.classList.add('out');setTimeout(()=>it.remove(),950)},2300)}
 // hero headline word reveal
 document.querySelectorAll('.bn h1').forEach(h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" style="--i:${i}"><i>${w}</i></span>`).join(' ')});
 // section underline + hot card reveal + footer wordmark
@@ -1181,5 +1263,25 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(
    document.getElementById('shop')?.scrollIntoView({behavior:'smooth'})}
  },true);
 })();
-</script><script>addEventListener('load',()=>{try{window.osRows&&osRows()}catch(e){}})</script></body>
+</script><script>addEventListener('load',()=>{try{window.osRows&&osRows()}catch(e){}})</script><script id="os-anim-js">
+(function(){
+ function split(){document.querySelectorAll('.tsl').forEach(function(t){var i=t.querySelector('i');if(!i)return;var txt=i.textContent.trim();
+  t.innerHTML='<span class="rider"><svg class="mas" viewBox="0 0 44 44" aria-hidden="true"><g class="lg1"><rect x="14" y="32" width="4.5" height="9" rx="2.2" fill="#141414"/></g><g class="lg2"><rect x="22" y="32" width="4.5" height="9" rx="2.2" fill="#141414"/></g><circle cx="20" cy="22" r="12.5" fill="#e2bd63" stroke="#8a6420" stroke-width="1.5"/><path d="M8.5 17a11.5 9 0 0 1 23 0z" fill="#141414"/><rect x="6" y="15.5" width="20" height="3" rx="1.5" fill="#141414"/><g class="eyes"><ellipse cx="16" cy="22.5" rx="2.2" ry="2.7" fill="#141414"/><ellipse cx="24.5" cy="22.5" rx="2.2" ry="2.7" fill="#141414"/><circle cx="16.7" cy="21.6" r=".8" fill="#fff"/><circle cx="25.2" cy="21.6" r=".8" fill="#fff"/></g><path d="M16.5 27.5q3.8 3 7.6 0" stroke="#141414" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="arm"><path d="M31 25l9-6" stroke="#8a6420" stroke-width="3.2" stroke-linecap="round"/><circle cx="40.5" cy="18.6" r="2" fill="#e2bd63" stroke="#8a6420"/></g></svg></span> <i>'+txt.split(/\s+/).map(function(w,k){return '<span class="w" style="--i:'+k+'">'+w.replace(/[<>&]/g,'')+'</span>'}).join(' ')+'</i> <span class="spark">&#10024;</span>';});document.querySelectorAll('.top>.tsl,.top>.tann').forEach(function(e){e.style.animation='none';void e.offsetWidth;e.style.animation=''});}
+ split();
+ var t=document.querySelector('.top .tsl');if(t)new MutationObserver(function(){if(!t.querySelector('.w'))split()}).observe(t,{childList:true,subtree:true,characterData:true});
+ var j=document.getElementById('journey');if(!j)return;var st=[].slice.call(j.querySelectorAll('.js')),timers=[],run=false;
+ function play(){if(run)return;run=true;j.classList.remove('go');st.forEach(function(s){s.classList.remove('on')});void j.offsetWidth;
+  j.classList.add('go');st.forEach(function(s,k){timers.push(setTimeout(function(){s.classList.add('on')},k*800))});
+  timers.push(setTimeout(function(){run=false;if(vis)setTimeout(play,2600)},4800));}
+ var vis=false;new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)play()},{threshold:.35}).observe(j);
+})();
+</script><script>
+(function(){var b=document.getElementById('top'),nx=document.getElementById('bnNext'),pv=document.getElementById('bnPrev');if(!b||!nx||!pv)return;
+ var x=null,mv=false;
+ b.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;x=e.clientX;mv=false;b.classList.add('drag')});
+ window.addEventListener('pointerup',function(e){if(x==null)return;var d=e.clientX-x;x=null;b.classList.remove('drag');if(Math.abs(d)>60){mv=true;(d<0?nx:pv).click()}});
+ b.addEventListener('click',function(e){if(mv){e.preventDefault();e.stopPropagation();mv=false}},true);
+ b.addEventListener('dragstart',function(e){e.preventDefault()});
+})();
+</script></body>
 </html>
