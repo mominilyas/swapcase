@@ -191,6 +191,20 @@ header .menu{display:grid!important;order:25}
 .bn{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .bn.drag{cursor:grabbing}
 .bn img{-webkit-user-drag:none}
+</style><style id="os-tick2">
+@media(max-width:767px){
+ .top>.tsl{animation:tkA2 20s infinite}
+ .top>.tann{animation:tkB2 20s infinite;justify-content:flex-start;padding:0;text-overflow:clip;font-size:11px}
+ .tann .tm{display:inline-block;padding-left:100%;white-space:nowrap;animation:tm2 20s linear infinite}
+ .tsl .w{animation-name:wd2;animation-duration:20s}
+ .tsl .rider{animation:ride2 20s infinite}
+}
+@keyframes tkA2{0%,34%{transform:none;opacity:1}37%,97%{transform:translateY(-100%);opacity:0}100%{transform:none;opacity:1}}
+@keyframes tkB2{0%,34%{transform:translateY(100%);opacity:0}37%,96%{transform:none;opacity:1}99%,100%{transform:translateY(100%);opacity:0}}
+@keyframes tm2{0%,37%{transform:translateX(0)}95%,100%{transform:translateX(-100%)}}
+@keyframes wd2{0%{opacity:0;transform:translateY(-12px) rotate(-10deg)}2%{opacity:1;transform:translateY(2px)}3%,32%{opacity:1;transform:none}35%,100%{opacity:0}}
+@keyframes ride2{0%{transform:translateX(-140px)}5%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.tann .tm{animation:none!important;padding-left:0}}
 </style></head>
 <body>
 <div id="intro" aria-hidden="true"><div class="in2"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span><i>ordershorder<b>.shop</b></i></span></div><p class="slg">&#128722; <i>Order Karo Baki Ham Sambhal Len Gy</i> &#128230;&#10024;</p><div class="road"><span><svg class="mas" viewBox="0 0 44 44" aria-hidden="true"><g class="lg1"><rect x="14" y="32" width="4.5" height="9" rx="2.2" fill="#141414"/></g><g class="lg2"><rect x="22" y="32" width="4.5" height="9" rx="2.2" fill="#141414"/></g><circle cx="20" cy="22" r="12.5" fill="#e2bd63" stroke="#8a6420" stroke-width="1.5"/><path d="M8.5 17a11.5 9 0 0 1 23 0z" fill="#141414"/><rect x="6" y="15.5" width="20" height="3" rx="1.5" fill="#141414"/><g class="eyes"><ellipse cx="16" cy="22.5" rx="2.2" ry="2.7" fill="#141414"/><ellipse cx="24.5" cy="22.5" rx="2.2" ry="2.7" fill="#141414"/><circle cx="16.7" cy="21.6" r=".8" fill="#fff"/><circle cx="25.2" cy="21.6" r=".8" fill="#fff"/></g><path d="M16.5 27.5q3.8 3 7.6 0" stroke="#141414" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="arm"><path d="M31 25l9-6" stroke="#8a6420" stroke-width="3.2" stroke-linecap="round"/><circle cx="40.5" cy="18.6" r="2" fill="#e2bd63" stroke="#8a6420"/></g></svg></span></div><div class="icn"><span>&#128666; Fast delivery</span><span>&#128181; Cash on delivery</span><span>&#9989; Checked by hand</span></div></div>
@@ -1282,6 +1296,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(
  window.addEventListener('pointerup',function(e){if(x==null)return;var d=e.clientX-x;x=null;b.classList.remove('drag');if(Math.abs(d)>60){mv=true;(d<0?nx:pv).click()}});
  b.addEventListener('click',function(e){if(mv){e.preventDefault();e.stopPropagation();mv=false}},true);
  b.addEventListener('dragstart',function(e){e.preventDefault()});
+})();
+</script><script>
+(function(){var t=document.querySelector('.top .tann');if(!t)return;
+ function wrap(){if(t.querySelector('.tm'))return;var s=document.createElement('span');s.className='tm';while(t.firstChild)s.appendChild(t.firstChild);t.appendChild(s);
+}
+ function sync(){[t,t.querySelector('.tm'),document.querySelector('.top .tsl')].concat([].slice.call(document.querySelectorAll('.top .w,.top .rider'))).forEach(function(e){if(!e)return;e.style.animation='none';void e.offsetWidth;e.style.animation=''});}
+ wrap();sync();new MutationObserver(function(){wrap();sync()}).observe(document.querySelector('.top'),{childList:true,subtree:true});
 })();
 </script></body>
 </html>
