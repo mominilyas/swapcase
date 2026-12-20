@@ -113,7 +113,13 @@ header .hd{flex-wrap:wrap}
 .xtrust span{flex:0 0 30px!important;width:30px;height:30px!important;font-size:15px!important}
 .xtrust b{font-size:13px!important}.xtrust small{font-size:10.5px!important}
 .xrow{margin:24px auto!important}
-}</style></head>
+}</style><style id="os-brand2">.xbrands{margin:22px auto!important}.xbrands .xh{border:0!important;justify-content:center;text-align:center}.xbrands .xh h2{border:0!important;padding:0!important;margin:0 0 12px!important;font-size:clamp(22px,4vw,30px)!important}
+.bgrid .bt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:74px;padding:8px 4px!important;background:#fff;border:1px solid #e8e0cf;border-radius:12px}
+.bt img.wm{height:22px;max-width:85%;width:auto}.bt img.ic{height:28px;width:auto}.bt em{font:600 11px Poppins,Inter,sans-serif;font-style:normal;color:#1a1a1a}.bt span{font-size:18px!important;letter-spacing:.01em}.bt small{display:none!important}
+@media(max-width:767px){.bgrid{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}.bgrid .bt{height:64px}.bt img.wm{height:18px}.bt img.ic{height:24px}.bt span{font-size:15px!important}}
+.bn-pr s{white-space:nowrap}
+@media(max-width:767px){.xtrust div{padding:8px 4px!important}.xtrust span{flex-basis:26px!important;width:26px!important;height:26px!important;font-size:13px!important}.xtrust small{font-size:10px!important}}
+</style></head>
 <body>
 <div id="intro" aria-hidden="true"><div class="in2"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span><i>ordershorder<b>.shop</b></i></span></div></div>
 
@@ -268,11 +274,12 @@ nav.main a:hover{background:var(--card)}
  <div><span>&#8634;</span><p><b>7-day returns</b><small>Wrong model? Swap it</small></p></div>
  <div><span>&#128172;</span><p><b>WhatsApp support</b><small>Real people, quick replies</small></p></div>
 </div>
+<section class="xbrands wrap" id="brands"><div class="xh"><h2>Shop by phone brand</h2></div><div class="bgrid" id="bgrid"></div></section>
 <div id="xrowsA"></div>
 <section class="xban wrap"><div><small style="letter-spacing:.12em;text-transform:uppercase;color:#e2bd63">Free delivery above Rs 1,000</small><h2>Covers for <b>every iPhone</b>, from 11 to 17 Pro Max</h2><p>Clear, MagSafe, leather and silicone. Pick your model on the product page.</p><a class="btn" href="#shop" data-go="Covers">Shop now</a></div><img src="p-magsafe-black.webp" alt="Ordershorder covers" loading="lazy"></section>
 <section class="xprice wrap" aria-label="Shop by price"><h2>Shop by price</h2><div class="g"><button data-price="0-1000">Under Rs 1,000</button><button data-price="1000-2500">Rs 1,000 to 2,500</button><button data-price="2500-5000">Rs 2,500 to 5,000</button><button data-price="5000-999999">Rs 5,000 and above</button></div></section>
 <div id="xrowsB"></div>
-<section class="xbrands wrap" id="brands"><div class="xh"><h2>Shop by phone brand</h2></div><div class="bgrid" id="bgrid"></div></section>
+
 
 <section class="hotsec wrap">
  <div class="sh rv"><div><h2>Hot right now</h2><p>Our newest covers, flying off the shelves this week. Available for every iPhone model.</p></div></div>
@@ -1125,7 +1132,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(
 <script id="os-brand-js">
 (function(){const B=[['Apple','#141414',"-apple-system,'Helvetica Neue',sans-serif",600],['Samsung','#1428a0','Arial,sans-serif',800],['Xiaomi','#ff6900','Arial,sans-serif',700],['Infinix','#141414','Arial,sans-serif',800],['Tecno','#0050ff','Arial,sans-serif',800],['Oppo','#1c7c54','Arial,sans-serif',700],['Vivo','#415fff','Arial,sans-serif',700],['Realme','#d4a400','Arial,sans-serif',800],['OnePlus','#eb0029','Arial,sans-serif',800]];
  const el=document.getElementById('bgrid');if(!el)return;
- el.innerHTML=B.map(([n,c,f,w])=>`<button class="bt" data-brand="${n}"><span style="color:${c};font-family:${f};font-weight:${w}">${n}</span><small>Covers & accessories</small></button>`).join('');
+ const L={Apple:['apple/000000',1],Samsung:['samsung/1428A0',0],Xiaomi:['xiaomi/FF6900',1],Oppo:['oppo/2D683D',0],Vivo:['vivo/415FFF',0],OnePlus:['oneplus/F5010C',1]},T={Tecno:'TECNO',Realme:'realme'};
+ el.innerHTML=B.map(([n,c,f,w])=>`<button class="bt" data-brand="${n}">${L[n]?`<img src="https://cdn.simpleicons.org/${L[n][0]}" alt="${n}" loading="lazy" class="${L[n][1]?'ic':'wm'}">${L[n][1]?`<em>${n}</em>`:''}`:`<span style="color:${c};font-family:Poppins,Arial,sans-serif;font-weight:800;${n==='Infinix'?'font-style:italic;':''}">${T[n]||n}</span>`}</button>`).join('');
  document.addEventListener('click',e=>{const b=e.target.closest('[data-brand]');if(!b)return;st.g='All';st.k='all';st.wish=false;st.q='';st.brand=b.dataset.brand;grid();document.getElementById('shop').scrollIntoView({behavior:'smooth'})});
 })();
 </script>
