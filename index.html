@@ -105,7 +105,14 @@ header .hd{flex-wrap:wrap}
 .pc .btn2 .add.buy{flex:1;min-width:0;height:36px;margin:0!important;padding:0 6px!important;border-radius:999px!important;background:#111!important;color:#f3dfa8!important;font:600 12.5px Poppins,Inter,sans-serif!important;white-space:nowrap;letter-spacing:.01em;box-shadow:0 3px 10px rgba(0,0,0,.15)}
 .pc .btn2 .add.buy:hover{background:#000!important;color:#ffd77a!important}
 @media(max-width:380px){.cic{flex-basis:30px;width:30px;height:30px}.pc .btn2 .add.buy{font-size:11.5px!important;height:32px}}
-</style></head>
+</style><style id="os-mob">@media(max-width:767px){
+.bn .btn{white-space:nowrap}.bn .btn~.btn{display:none!important}
+.bn-track{min-height:225px!important}
+.xtrust{gap:8px!important;margin:16px auto!important}.xtrust div{padding:10px 6px!important;gap:4px!important}
+.xtrust span{flex:0 0 30px!important;width:30px;height:30px!important;font-size:15px!important}
+.xtrust b{font-size:13px!important}.xtrust small{font-size:10.5px!important}
+.xrow{margin:24px auto!important}
+}</style></head>
 <body>
 <div id="intro" aria-hidden="true"><div class="in2"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span><i>ordershorder<b>.shop</b></i></span></div></div>
 
@@ -847,7 +854,7 @@ addEventListener('resize',onScroll);
 badges();grid();onScroll();bgo(0);
 if(SHEET_API)fetch(SHEET_API).then(r=>r.json()).then(d=>{if(applySheet(d.products)){try{localStorage.setItem('os_sheet',JSON.stringify(d.products))}catch(e){}cart=cart.filter(x=>P.some(p=>p.id===x.id));badges();grid();window.osRows&&osRows()}}).catch(()=>{});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
+{const X={P:()=>P,art:()=>art,tint:()=>tint,rs:()=>rs,M:()=>M,st:()=>st,grid:()=>grid,openP:()=>openP,addCart:()=>addCart,checkout:()=>checkout,go:()=>go,G:()=>G,K:()=>K,save:()=>save,badges:()=>badges,toast:()=>toast,cart:()=>cart,applySheet:()=>applySheet,wish:()=>wish};for(const k in X)Object.defineProperty(window,k,{get:X[k],configurable:true});}
 }
 </script>
 
@@ -1141,5 +1148,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(
    document.getElementById('shop')?.scrollIntoView({behavior:'smooth'})}
  },true);
 })();
-</script></body>
+</script><script>addEventListener('load',()=>{try{window.osRows&&osRows()}catch(e){}})</script></body>
 </html>
