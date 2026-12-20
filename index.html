@@ -31,7 +31,81 @@ button{cursor:pointer}
 .badge.h{background:var(--sale);color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
-</head>
+<style id="os-spec">
+:root{--ink:#1a1a1a;--gold:#c9a227;--acc:#b8892e}
+h1,h2,h3,.btn,.add,.pr,.xcat{font-family:Poppins,Inter,sans-serif}
+@media(max-width:767px){
+/* search bar always visible, dark square button */
+header .srch{display:flex!important;align-items:center;order:30;flex:1 0 100%;max-width:none;margin:10px 0 0;height:44px;border:1px solid #d9d2c3;border-radius:8px;background:#fff;overflow:hidden;padding:0}
+header .srch input{flex:1;min-width:0;border:0;background:none;height:100%;padding:0 12px;font-size:14px;outline:0}
+header .srch svg{order:2;flex:0 0 44px;width:44px!important;height:44px!important;padding:12px;background:#111;stroke:#fff!important;color:#fff;position:static!important;margin:0!important}
+header .hd{flex-wrap:wrap}
+}
+/* category tiles */
+.xcats{padding:6px 0 2px!important}
+.xcats .row{gap:5px!important;padding:0!important}
+.xcat{width:80px!important;padding:5px 2px 10px!important;border-radius:8px;font:600 9.5px/1.2 Poppins,Inter,sans-serif!important;transition:transform .2s,background .2s;border-bottom:4px solid transparent!important}
+.xcat i{width:auto!important;height:40px!important;margin:0 auto 5px!important;border:0!important;border-radius:0!important;background:none!important;overflow:visible!important}
+.xcat img,.xcat i svg{width:40px!important;height:40px!important;object-fit:contain;border-radius:6px}
+.xcat span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xcat:hover{transform:scale(1.05);background:#f1ece2;border-bottom-color:var(--gold)!important}
+.xcat:hover i{transform:none!important}
+@media(min-width:768px){.xcats .row{gap:32px!important}.xcat{width:100px!important;font-size:12px!important}.xcat i,.xcat img,.xcat i svg{height:50px!important}.xcat img,.xcat i svg{width:50px!important}}
+/* feature tiles */
+.xtrust div{flex-direction:column;text-align:center;border:0!important;box-shadow:0 2px 12px rgba(0,0,0,.07);background:#fff}
+.xtrust b{font-size:15px!important}.xtrust small{font-size:11px!important}
+/* product sections */
+.xrow .xh{justify-content:center;border:0!important;flex-direction:column;text-align:center;gap:2px}
+.xrow .xh h2{border:0!important;padding:0!important;margin:0!important;font-size:clamp(22px,4vw,30px)!important}
+.xrow .xh a{display:none!important}
+.xrow .xh small{color:var(--mut);font-size:12px}
+.xrow .track{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important;gap:10px!important}
+@media(min-width:768px){.xrow .track{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important}}
+.xmore{text-align:center;margin-top:16px}
+.xpill{display:inline-block;background:var(--gold);color:#111;font:600 13px Poppins,Inter,sans-serif;padding:11px 28px;border-radius:999px;text-decoration:none}
+/* product card */
+.pc{padding:10px!important;border:0!important;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.pc .art{aspect-ratio:1/1!important;border-radius:10px!important}
+.pc h3{font-size:14px!important;line-height:1.3!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;margin:8px 0 2px!important}
+.pc .d{font-size:11.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .row{margin:4px 0 8px}
+.pc .pr{font-size:13px}
+.pc .btn2{grid-template-columns:1fr!important;gap:6px!important}
+.pc .add{width:100%;border-radius:20px!important;padding:10px 8px!important;font:600 12px Poppins,Inter,sans-serif!important;margin-top:0}
+.pc>.add{margin-top:auto}
+.pc .badge.s{background:#d62d20!important;color:#fff!important}
+/* hero on phones: short rounded banner */
+@media(max-width:767px){
+ .bn{margin:8px 12px 0;border-radius:12px}
+ .bn-track{min-height:250px!important}
+ .bn-g{grid-template-columns:1.15fr .85fr!important;gap:8px!important;padding-block:18px!important}
+ .bn h1{font-size:21px!important;margin:8px 0 6px!important}
+ .bn p{display:none}.bn-pr{font-size:16px!important;margin-bottom:10px!important}
+ .bn .btn{padding:8px 14px;font-size:12px}
+ .bn-k{font-size:10px;padding:3px 9px}
+}
+/* shop by price */
+.xprice{margin:30px auto}.xprice h2{text-align:center;font-size:clamp(22px,4vw,30px)}
+.xprice .g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:768px){.xprice .g{grid-template-columns:repeat(4,1fr)}}
+.xprice button{border:1.5px solid #111;background:#fff;border-radius:10px;padding:14px 6px;font:600 13px Poppins,Inter,sans-serif;cursor:pointer}
+.xprice button:hover{background:#111;color:var(--gold)}
+/* back to top */
+#toTop{position:fixed;right:22px;bottom:92px;width:40px;height:40px;border-radius:50%;border:0;background:var(--gold);color:#111;font-size:18px;cursor:pointer;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+#toTop.on{opacity:1;pointer-events:auto}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"><style id="os-btns">
+.pc .heart:not(.hw){display:none!important}
+.pc .btn2{display:flex!important;align-items:center;gap:6px!important;margin-top:auto}
+.cic{flex:0 0 34px;width:34px;height:34px;border-radius:50%;border:1.5px solid #e4dac6;background:#fff;display:grid;place-items:center;cursor:pointer;position:relative;padding:0;color:#111;transition:background .2s,border-color .2s}
+.cic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cic:hover{border-color:var(--gold)}
+.cic.hw[aria-pressed="true"]{background:#fbeeee;border-color:#e3b3b3;color:#d23b3b}.cic.hw[aria-pressed="true"] svg{fill:#d23b3b}
+.cic.cc b{position:absolute;top:-4px;right:-4px;width:15px;height:15px;border-radius:50%;background:var(--gold);color:#111;font:700 12px/15px Poppins,Inter,sans-serif;text-align:center}
+.pc .btn2 .add.buy{flex:1;min-width:0;height:36px;margin:0!important;padding:0 6px!important;border-radius:999px!important;background:#111!important;color:#f3dfa8!important;font:600 12.5px Poppins,Inter,sans-serif!important;white-space:nowrap;letter-spacing:.01em;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.pc .btn2 .add.buy:hover{background:#000!important;color:#ffd77a!important}
+@media(max-width:380px){.cic{flex-basis:30px;width:30px;height:30px}.pc .btn2 .add.buy{font-size:11.5px!important;height:32px}}
+</style></head>
 <body>
 <div id="intro" aria-hidden="true"><div class="in2"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span><i>ordershorder<b>.shop</b></i></span></div></div>
 
@@ -187,7 +261,8 @@ nav.main a:hover{background:var(--card)}
  <div><span>&#128172;</span><p><b>WhatsApp support</b><small>Real people, quick replies</small></p></div>
 </div>
 <div id="xrowsA"></div>
-<section class="xban wrap"><div><small style="letter-spacing:.12em;text-transform:uppercase;color:#e2bd63">Free delivery above Rs 1,000</small><h2>Covers for <b>every iPhone</b>, from 11 to 17 Pro Max</h2><p>Clear, MagSafe, leather and silicone. Pick your model on the product page.</p><a class="btn" href="#shop" data-go="Covers">Shop all covers</a></div><img src="puloka-navy-pair.jpg" alt="Ordershorder covers" loading="lazy"></section>
+<section class="xban wrap"><div><small style="letter-spacing:.12em;text-transform:uppercase;color:#e2bd63">Free delivery above Rs 1,000</small><h2>Covers for <b>every iPhone</b>, from 11 to 17 Pro Max</h2><p>Clear, MagSafe, leather and silicone. Pick your model on the product page.</p><a class="btn" href="#shop" data-go="Covers">Shop all covers</a></div><img src="p-magsafe-black.webp" alt="Ordershorder covers" loading="lazy"></section>
+<section class="xprice wrap" aria-label="Shop by price"><h2>Shop by price</h2><div class="g"><button data-price="0-1000">Under Rs 1,000</button><button data-price="1000-2500">Rs 1,000 to 2,500</button><button data-price="2500-5000">Rs 2,500 to 5,000</button><button data-price="5000-999999">Rs 5,000 and above</button></div></section>
 <div id="xrowsB"></div>
 <section class="xbrands wrap" id="brands"><div class="xh"><h2>Shop by phone brand</h2></div><div class="bgrid" id="bgrid"></div></section>
 
@@ -569,7 +644,7 @@ $('#chips').innerHTML=G.map(([v,l])=>`<button class="chip" data-g="${v}">${l}</b
 $('#cat').innerHTML=K.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
 
 function grid(){
- let L=P.filter(p=>!p.cu&&(!st.brand||(p.br||['all']).some(b=>b==='all'||b===st.brand.toLowerCase()))&&(st.g==='All'||p.g.includes(st.g))&&(st.k==='all'||p.k===st.k)&&(!st.wish||wish.has(p.id)));
+ let L=P.filter(p=>!p.cu&&(!st.pr||(p.p>=st.pr[0]&&p.p<st.pr[1]))&&(!st.brand||(p.br||['all']).some(b=>b==='all'||b===st.brand.toLowerCase()))&&(st.g==='All'||p.g.includes(st.g))&&(st.k==='all'||p.k===st.k)&&(!st.wish||wish.has(p.id)));
  const q=st.q.trim().toLowerCase();
  if(q)L=L.filter(p=>(p.n+' '+p.g.join(' ')+' '+(p.m?M[p.m].join(' '):'')+' '+p.k).toLowerCase().includes(q));
  L.sort(st.sort==='lo'?(a,b)=>a.p-b.p:st.sort==='hi'?(a,b)=>b.p-a.p:st.sort==='new'?(a,b)=>(b.b==='New')-(a.b==='New')||b.id-a.id:(a,b)=>a.r-b.r);
@@ -583,7 +658,7 @@ function grid(){
   <button class="heart" data-wish="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="Save to wishlist"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
   <h3>${p.n}</h3><div class="d">${dev}</div>
   <div class="row"><div class="pr">${p.f?'<small style="font-weight:500">From </small>':''}${rs(p.p)}${p.o?`<s>${rs(p.o)}</s>`:''}</div><div class="dots">${p.col.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div></div>
-  <div class="btn2"><button class="add" data-${p.m?'open':'quick'}="${p.id}">${p.m?'Add to cart':'Add to cart'}</button><button class="add buy" data-buy="${p.id}">Buy now</button></div></article>`}).join(''):`<div class="empty">No products match. <button class="add" style="padding:0 18px" data-reset>Clear filters</button></div>`;
+  <div class="btn2"><button class="cic hw heart" data-wish="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="Add to favourites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add buy" data-buy="${p.id}">Buy now</button><button class="cic cc" data-${p.m?'open':'quick'}="${p.id}" aria-label="Add to cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/></svg><b>+</b></button></div></article>`}).join(''):`<div class="empty">No products match. <button class="add" style="padding:0 18px" data-reset>Clear filters</button></div>`;
  document.querySelectorAll('#grid .rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
 }
 // reveal on scroll
@@ -690,7 +765,7 @@ function show(sel){hide();open=$(sel);open.classList.add('on');ov.classList.add(
 function hide(){if(open)open.classList.remove('on');ov.classList.remove('on');open=null;document.body.style.overflow=''}
 function badges(){const n=cart.reduce((s,x)=>s+x.q,0);$('#cartN').textContent=n||'';$('#wishN').textContent=wish.size||''}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
-function go(g){st.g=g;st.wish=false;st.brand='';st.k='all';$('#cat').value='all';grid()}
+function go(g){st.g=g;st.wish=false;st.brand='';st.pr=null;st.k='all';$('#cat').value='all';grid()}
 
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-open],[data-quick],[data-wish],[data-go],[data-close],[data-reset],.chip');
@@ -1016,21 +1091,21 @@ footer .logo span{color:#fff!important}
 </style>
 <script id="os-redesign-js">
 (function(){
- const CATS=[['Covers','iPhone covers','p-magsafe-black.webp'],['Earbuds','Earbuds','p-earbuds-white.webp'],['Protect','Screen protectors','p-privacy.webp'],['Lens','Camera lens','p-lens.webp'],['Acc','Accessories','p-cooler.webp'],['Watch','Smartwatches',''],['Power','Power banks',''],['Cable','Cables',''],['All','View all','ripple-all.jpg']];
+ const CATS=[['Covers','Phone covers','p-magsafe-black.webp'],['Earbuds','Earbuds','p-earbuds-white.webp'],['Watch','Smartwatches',''],['Power','Power banks',''],['Cable','Cables',''],['Protect','Protectors','p-privacy.webp'],['Lens','Camera lens','p-lens.webp'],['Acc','Accessories','p-cooler.webp'],['Brands','Phone brands',''],['All','View all','ripple-all.jpg']];
  const xc=document.getElementById('xcats');
- if(xc)xc.innerHTML=CATS.map(([g,n,img])=>`<button class="xcat" data-go="${g}"><i>${img?`<img src="${img}" alt="" loading="lazy">`:(()=>{const p=P.find(x=>x.g.includes(g)&&!x.cu);return p?art(p):''})()}</i>${n}</button>`).join('');
+ if(xc)xc.innerHTML=CATS.map(([g,n,img])=>`<button class="xcat" data-go="${g}"><i>${g==='Brands'?'<svg viewBox="0 0 40 40"><rect x="12" y="4" width="16" height="32" rx="4" fill="#111"/><rect x="14" y="8" width="12" height="22" rx="1.5" fill="#c9a227"/></svg>':img?`<img src="${img}" alt="" loading="lazy">`:(()=>{const p=P.find(x=>x.g.includes(g)&&!x.cu);return p?art(p):''})()}</i><span>${n}</span></button>`).join('');
  const card=p=>{
   const badge=p.b==='Hot'?`<span class="badge h">Hot</span>`:p.o?`<span class="badge s">Sale</span>`:p.b?`<span class="badge">${p.b}</span>`:'';
   const dev=p.m==='i17'?'iPhone 17 Pro Max':p.m?`All ${M[p.m].length} iPhone models`:p.k==='audio'?'Wireless earbuds':'Works with most phones';
   return `<article class="pc"><button class="art" data-open="${p.id}" style="${tint(p)}" aria-label="View ${p.n}">${art(p)}</button>${badge}
   <h3>${p.n}</h3><div class="d">${dev}</div>
   <div class="row"><div class="pr">${p.f?'<small style="font-weight:500">From </small>':''}${rs(p.p)}${p.o?`<s>${rs(p.o)}</s>`:''}</div></div>
-  <div class="btn2"><button class="add" data-${p.m?'open':'quick'}="${p.id}">${p.m?'Add to cart':'Add to cart'}</button><button class="add buy" data-buy="${p.id}">Buy now</button></div></article>`};
+  <div class="btn2"><button class="cic hw heart" data-wish="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="Add to favourites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="add buy" data-buy="${p.id}">Buy now</button><button class="cic cc" data-${p.m?'open':'quick'}="${p.id}" aria-label="Add to cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/></svg><b>+</b></button></div></article>`};
  const live=()=>P.filter(p=>!p.cu);
  const ROWS_A=[['Top sellers',()=>live().filter(p=>p.b==='Bestseller'||p.b==='Hot'),'All'],['New arrivals',()=>live().slice().sort((a,b)=>(b.b==='New')-(a.b==='New')||b.id-a.id),'All']];
  const ROWS_B=[['iPhone covers',()=>live().filter(p=>p.g.includes('Covers')),'Covers'],['Earbuds and headphones',()=>live().filter(p=>p.g.includes('Earbuds')),'Earbuds'],['Smartwatches',()=>live().filter(p=>p.g.includes('Watch')),'Watch'],['Power banks and chargers',()=>live().filter(p=>p.g.includes('Power')),'Power'],['Cables and adapters',()=>live().filter(p=>p.g.includes('Cable')),'Cable'],['Protection and accessories',()=>live().filter(p=>['Protect','Lens','Acc'].some(g=>p.g.includes(g))),'All']];
- const draw=(el,rows)=>{if(!el)return;el.innerHTML=rows.map(([t,f,g])=>{const L=f().slice(0,10);if(!L.length)return'';return `<section class="xrow wrap"><div class="xh"><h2>${t}</h2><a href="#shop" data-go="${g}">View all</a></div><div class="track">${L.map(card).join('')}</div></section>`}).join('')};
- window.osRows=()=>{if(xc)xc.innerHTML=CATS.map(([g,n,img])=>`<button class="xcat" data-go="${g}"><i>${img?`<img src="${img}" alt="" loading="lazy">`:(()=>{const p=P.find(x=>x.g.includes(g)&&!x.cu);return p?art(p):''})()}</i>${n}</button>`).join('');draw(document.getElementById('xrowsA'),ROWS_A);draw(document.getElementById('xrowsB'),ROWS_B)};
+ const draw=(el,rows)=>{if(!el)return;el.innerHTML=rows.map(([t,f,g])=>{const L=f().slice(0,6);if(!L.length)return'';return `<section class="xrow wrap"><div class="xh"><h2>${t}</h2><small>Checked before dispatch, cash on delivery</small><a href="#shop" data-go="${g}">View all</a></div><div class="track">${L.map(card).join('')}</div><div class="xmore"><a class="xpill" href="#shop" data-go="${g}">View all</a></div></section>`}).join('')};
+ window.osRows=()=>{if(xc)xc.innerHTML=CATS.map(([g,n,img])=>`<button class="xcat" data-go="${g}"><i>${g==='Brands'?'<svg viewBox="0 0 40 40"><rect x="12" y="4" width="16" height="32" rx="4" fill="#111"/><rect x="14" y="8" width="12" height="22" rx="1.5" fill="#c9a227"/></svg>':img?`<img src="${img}" alt="" loading="lazy">`:(()=>{const p=P.find(x=>x.g.includes(g)&&!x.cu);return p?art(p):''})()}</i><span>${n}</span></button>`).join('');draw(document.getElementById('xrowsA'),ROWS_A);draw(document.getElementById('xrowsB'),ROWS_B)};
  osRows();
 })();
 </script>
@@ -1051,5 +1126,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(
 .bt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:border-color .25s,transform .25s}
 .bt:hover{border-color:var(--gold);transform:translateY(-3px)}.bt span{font-size:22px;letter-spacing:.01em}.bt small{color:var(--mut);font-size:12px}
 @media(max-width:560px){.bgrid{grid-template-columns:repeat(3,1fr);gap:8px}.bt{padding:12px 4px}.bt span{font-size:16px}.bt small{display:none}}</style>
-</body>
+<button id="toTop" aria-label="Back to top">&#8593;</button>
+<script id="os-spec-js">
+(function(){
+ const t=document.getElementById('toTop');
+ addEventListener('scroll',()=>t.classList.toggle('on',scrollY>700),{passive:true});
+ t.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go="Brands"]');
+  if(b){e.preventDefault();e.stopImmediatePropagation();document.getElementById('brands')?.scrollIntoView({behavior:'smooth'});return}
+  const pb=e.target.closest('[data-price]');
+  if(pb){const [a,z]=pb.dataset.price.split('-').map(Number);go('All');st.pr=[a,z];grid();
+   const T=document.getElementById('shopT');if(T)T.textContent=pb.textContent;
+   document.getElementById('shop')?.scrollIntoView({behavior:'smooth'})}
+ },true);
+})();
+</script></body>
 </html>
