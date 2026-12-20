@@ -169,6 +169,14 @@ header .hd{flex-wrap:wrap}
  .jtruck{left:29px;top:0;transform:translate(-50%,-50%) scaleX(-1);transition:top 4.2s linear;z-index:2}.xjrn.go .jtruck{left:29px;top:100%}
  .js{display:grid;grid-template-columns:54px 1fr;column-gap:14px;align-items:center;text-align:left;margin-left:-70px}.js span{grid-row:1/3;height:54px;width:54px}.js b{align-self:end}.js small{align-self:start}
 }
+</style><style id="os-menu">
+.xstrip{display:none!important}
+header .menu{display:grid!important;order:25}
+#mnav #q2{display:none}
+.mnav .mh{font:700 11px Poppins,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b8892e;margin:12px 0 2px}
+.mnav a{font-size:14.5px}
+@media(min-width:768px){.mnav.on{position:absolute;top:100%;right:max(16px,calc((100vw - 1240px)/2 + 16px));left:auto;width:320px;max-height:80vh;overflow:auto;background:#fff;border:1px solid #ece3d1;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.12);padding:6px 18px 14px;z-index:60}}
+@media(max-width:767px){.mnav.on{max-height:70vh;overflow:auto}}
 </style></head>
 <body>
 <div id="intro" aria-hidden="true"><div class="in2"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span><i>ordershorder<b>.shop</b></i></span></div><p class="slg">&#128722; <i>Order Karo Baki Ham Sambhal Len Gy</i> &#128230;&#10024;</p><div class="road"><span>&#128757;</span></div><div class="icn"><span>&#128666; Fast delivery</span><span>&#128181; Cash on delivery</span><span>&#9989; Checked by hand</span></div></div>
@@ -216,7 +224,8 @@ nav.main a:hover{background:var(--card)}
  </div>
  <div class="wrap mnav" id="mnav">
   <input id="q2" type="search" placeholder="Search products" aria-label="Search products">
-  <a href="#shop" data-go="Covers">Phone covers</a><a href="#shop" data-go="Earbuds">Earbuds</a><a href="#shop" data-go="Watch">Smartwatches</a><a href="#shop" data-go="Power">Power banks</a><a href="#shop" data-go="Cable">Cables</a><a href="#brands">Phone brands</a><a href="#shop" data-go="Protect">Screen protectors</a><a href="#shop" data-go="Lens">Camera lens</a><a href="#shop" data-go="Acc">Accessories</a><a href="about.html">About us</a><a href="blog.html">Blog</a><a href="shipping-returns.html">Shipping & returns</a><a href="contact.html">Contact us</a>
+  <div class="mh">Pages</div><a href="index.html">&#127968; Home</a><a href="about.html">&#128101; About us</a><a href="blog.html">&#128240; Blog</a><a href="shipping-returns.html">&#128666; Shipping & returns</a><a href="privacy.html">&#128274; Privacy policy</a><a href="contact.html">&#128222; Contact us</a><a href="https://wa.me/923399820339">&#128172; Order on WhatsApp</a>
+  <div class="mh">Shop</div><a href="#shop" data-go="Covers">Phone covers</a><a href="#shop" data-go="Earbuds">Earbuds & headphones</a><a href="#shop" data-go="Watch">Smartwatches</a><a href="#shop" data-go="Power">Power banks & chargers</a><a href="#shop" data-go="Cable">Cables & adapters</a><a href="#shop" data-go="Protect">Screen protectors</a><a href="#shop" data-go="Lens">Camera lens</a><a href="#shop" data-go="Acc">Accessories</a><a href="#brands">Shop by phone brand</a>
  </div>
 </header>
 
@@ -1243,7 +1252,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(
 </script><script>addEventListener('load',()=>{try{window.osRows&&osRows()}catch(e){}})</script><script id="os-anim-js">
 (function(){
  function split(){document.querySelectorAll('.tsl').forEach(function(t){var i=t.querySelector('i');if(!i)return;var txt=i.textContent.trim();
-  t.innerHTML='<span class="rider">&#128757;</span> <i>'+txt.split(/\s+/).map(function(w,k){return '<span class="w" style="--i:'+k+'">'+w.replace(/[<>&]/g,'')+'</span>'}).join(' ')+'</i> <span class="spark">&#10024;</span>';});}
+  t.innerHTML='<span class="rider">&#128757;</span> <i>'+txt.split(/\s+/).map(function(w,k){return '<span class="w" style="--i:'+k+'">'+w.replace(/[<>&]/g,'')+'</span>'}).join(' ')+'</i> <span class="spark">&#10024;</span>';});document.querySelectorAll('.top>.tsl,.top>.tann').forEach(function(e){e.style.animation='none';void e.offsetWidth;e.style.animation=''});}
  split();
  var t=document.querySelector('.top .tsl');if(t)new MutationObserver(function(){if(!t.querySelector('.w'))split()}).observe(t,{childList:true,subtree:true,characterData:true});
  var j=document.getElementById('journey');if(!j)return;var st=[].slice.call(j.querySelectorAll('.js')),timers=[],run=false;
