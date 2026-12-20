@@ -854,7 +854,7 @@ addEventListener('resize',onScroll);
 badges();grid();onScroll();bgo(0);
 if(SHEET_API)fetch(SHEET_API).then(r=>r.json()).then(d=>{if(applySheet(d.products)){try{localStorage.setItem('os_sheet',JSON.stringify(d.products))}catch(e){}cart=cart.filter(x=>P.some(p=>p.id===x.id));badges();grid();window.osRows&&osRows()}}).catch(()=>{});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-{const X={P:()=>P,art:()=>art,tint:()=>tint,rs:()=>rs,M:()=>M,st:()=>st,grid:()=>grid,openP:()=>openP,addCart:()=>addCart,checkout:()=>checkout,go:()=>go,G:()=>G,K:()=>K,save:()=>save,badges:()=>badges,toast:()=>toast,cart:()=>cart,applySheet:()=>applySheet,wish:()=>wish};for(const k in X)Object.defineProperty(window,k,{get:X[k],configurable:true});}
+{const X={P:()=>P,art:()=>art,tint:()=>tint,rs:()=>rs,M:()=>M,st:()=>st,grid:()=>grid,openP:()=>openP,addCart:()=>addCart,checkout:()=>checkout,go:()=>go,G:()=>G,K:()=>K,save:()=>save,badges:()=>badges,toast:()=>toast,cart:()=>cart,applySheet:()=>applySheet,wish:()=>wish};for(const k in X)if(!(k in window))Object.defineProperty(window,k,{get:X[k],configurable:true});}
 }
 </script>
 
