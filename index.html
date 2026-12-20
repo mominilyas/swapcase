@@ -184,6 +184,13 @@ header .menu{display:grid!important;order:25}
 .mnav a{font-size:14.5px}
 @media(min-width:768px){.mnav.on{position:absolute;top:100%;right:max(16px,calc((100vw - 1240px)/2 + 16px));left:auto;width:320px;max-height:80vh;overflow:auto;background:#fff;border:1px solid #ece3d1;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.12);padding:6px 18px 14px;z-index:60}}
 @media(max-width:767px){.mnav.on{max-height:70vh;overflow:auto}}
+</style><style id="os-bnnav">
+.bn-arw{display:none!important}
+.bn-nav{position:static!important;bottom:auto!important;justify-content:center!important;padding:4px 0 10px!important;gap:0!important}
+.bn-dots{gap:2px}.bn-dots button{width:30px;height:24px}.bn-dots i{width:22px}
+.bn{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.bn.drag{cursor:grabbing}
+.bn img{-webkit-user-drag:none}
 </style></head>
 <body>
 <div id="intro" aria-hidden="true"><div class="in2"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span><i>ordershorder<b>.shop</b></i></span></div><p class="slg">&#128722; <i>Order Karo Baki Ham Sambhal Len Gy</i> &#128230;&#10024;</p><div class="road"><span><svg class="mas" viewBox="0 0 44 44" aria-hidden="true"><g class="lg1"><rect x="14" y="32" width="4.5" height="9" rx="2.2" fill="#141414"/></g><g class="lg2"><rect x="22" y="32" width="4.5" height="9" rx="2.2" fill="#141414"/></g><circle cx="20" cy="22" r="12.5" fill="#e2bd63" stroke="#8a6420" stroke-width="1.5"/><path d="M8.5 17a11.5 9 0 0 1 23 0z" fill="#141414"/><rect x="6" y="15.5" width="20" height="3" rx="1.5" fill="#141414"/><g class="eyes"><ellipse cx="16" cy="22.5" rx="2.2" ry="2.7" fill="#141414"/><ellipse cx="24.5" cy="22.5" rx="2.2" ry="2.7" fill="#141414"/><circle cx="16.7" cy="21.6" r=".8" fill="#fff"/><circle cx="25.2" cy="21.6" r=".8" fill="#fff"/></g><path d="M16.5 27.5q3.8 3 7.6 0" stroke="#141414" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="arm"><path d="M31 25l9-6" stroke="#8a6420" stroke-width="3.2" stroke-linecap="round"/><circle cx="40.5" cy="18.6" r="2" fill="#e2bd63" stroke="#8a6420"/></g></svg></span></div><div class="icn"><span>&#128666; Fast delivery</span><span>&#128181; Cash on delivery</span><span>&#9989; Checked by hand</span></div></div>
@@ -1267,6 +1274,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(
   j.classList.add('go');st.forEach(function(s,k){timers.push(setTimeout(function(){s.classList.add('on')},k*800))});
   timers.push(setTimeout(function(){run=false;if(vis)setTimeout(play,2600)},4800));}
  var vis=false;new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)play()},{threshold:.35}).observe(j);
+})();
+</script><script>
+(function(){var b=document.getElementById('top'),nx=document.getElementById('bnNext'),pv=document.getElementById('bnPrev');if(!b||!nx||!pv)return;
+ var x=null,mv=false;
+ b.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;x=e.clientX;mv=false;b.classList.add('drag')});
+ window.addEventListener('pointerup',function(e){if(x==null)return;var d=e.clientX-x;x=null;b.classList.remove('drag');if(Math.abs(d)>60){mv=true;(d<0?nx:pv).click()}});
+ b.addEventListener('click',function(e){if(mv){e.preventDefault();e.stopPropagation();mv=false}},true);
+ b.addEventListener('dragstart',function(e){e.preventDefault()});
 })();
 </script></body>
 </html>
