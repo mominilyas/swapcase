@@ -233,8 +233,9 @@ body.hdhid .top .tsr{opacity:1;transform:none;pointer-events:auto}
  .hot p{display:none}
 }
 </style><style id="os-ctl">
-.btn2 .add.buy{font-size:10.5px!important;letter-spacing:0!important;padding:0 4px!important;overflow:hidden;text-overflow:clip}
-@media(max-width:380px){.btn2 .add.buy{font-size:10px!important}}
+html body .pc .btn2 button.add.buy,html body .btn2 button.add.buy{font-size:10.5px!important;letter-spacing:0!important;padding:0 4px!important;overflow:hidden}
+@media(max-width:380px){html body .pc .btn2 button.add.buy,html body .btn2 button.add.buy{font-size:10px!important}}
+@media(max-width:767px){.hot .go{font-size:11px!important;padding:0 10px!important;white-space:nowrap}}
 .bn-t p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .bn-a svg{height:min(60vh,420px);width:auto}
 </style></head>
@@ -783,7 +784,7 @@ const K=[['all','All types'],['case','Covers'],['audio','Earbuds'],['protect','S
 // device tiles
 const tileP=[[19,'Covers','iPhone covers','iPhone 11 – 17 Pro Max'],[9,'Earbuds','Earbuds','Pro & Pro 2'],[8,'Protect','Screen protectors','Privacy glass'],[7,'Lens','Camera lens','4 colours'],[17,'Acc','Accessories','Coolers & fans']];
 window.osHot=()=>{const H=P.filter(p=>!p.cu&&(p.sh||'').includes('hot right now')).sort((a,b)=>a.ro-b.ro);const L=H.length?H.slice(0,4).map(p=>[p.id,(p.gal&&p.gal[0])||(p.img&&p.img[0])||'']):[[19,'ripple-all.jpg'],[20,'puloka-black-pair.jpg']];
- $('#hotg').innerHTML=L.map(([id,src])=>{const p=P.find(x=>x.id===id);if(!p)return'';return `<button class="hot rv in seen" data-open="${id}"><div class="ph">${src?`<img src="${src}" alt="${p.n}" loading="lazy">`:art(p)}</div><div class="tx"><span class="flame">Hot</span><h3>${p.n}</h3><div class="pr">${rs(p.p)} ${p.o?`<s style="color:#6b6f78;font-weight:400;font-size:15px">${rs(p.o)}</s>`:''}</div><div class="dots">${p.col.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div><span class="go">Choose colour & model</span></div></button>`}).join('')};osHot();
+ $('#hotg').innerHTML=L.map(([id,src])=>{const p=P.find(x=>x.id===id);if(!p)return'';return `<button class="hot rv in seen" data-open="${id}"><div class="ph">${src?`<img src="${src}" alt="${p.n}" loading="lazy">`:art(p)}</div><div class="tx"><span class="flame">Hot</span><h3>${p.n}</h3><div class="pr">${rs(p.p)} ${p.o?`<s style="color:#6b6f78;font-weight:400;font-size:15px">${rs(p.o)}</s>`:''}</div><div class="dots">${p.col.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div><span class="go">Choose model</span></div></button>`}).join('')};osHot();
 $('#tiles').innerHTML=tileP.map(([id,g,n,s])=>{const p=P.find(x=>x.id===id);return `<button class="tile rv" data-go="${g}"><div class="a" style="${tint(p)}">${art(p)}</div>${n}<small>${s}</small></button>`}).join('');
 $('#chips').innerHTML=G.map(([v,l])=>`<button class="chip" data-g="${v}">${l}</button>`).join('');
 $('#cat').innerHTML=K.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
