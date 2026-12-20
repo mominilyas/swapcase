@@ -130,9 +130,48 @@ header .hd{flex-wrap:wrap}
 .top{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;text-align:center}
 .top .tsl{font:700 13.5px Poppins,Inter,sans-serif;color:#e2bd63;letter-spacing:.01em}.top .tsl i{font-style:normal}
 @media(max-width:767px){.top{gap:2px}.top .tsl{font-size:13px;width:100%}.top .tann{font-size:11px;opacity:.85}}
+</style><style id="os-anim">
+/* ticker top bar */
+.top{position:relative;height:34px;padding:0!important;overflow:hidden;display:block!important}
+.top>.tsl,.top>.tann{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:tkA 9s infinite}
+.top>.tann{animation-name:tkB;font-size:12.5px}
+@keyframes tkA{0%,46%{transform:none;opacity:1}50%,96%{transform:translateY(-100%);opacity:0}100%{transform:none;opacity:1}}
+@keyframes tkB{0%,46%{transform:translateY(100%);opacity:0}50%,96%{transform:none;opacity:1}100%{transform:translateY(100%);opacity:0}}
+.top .tsl{font:700 14px Poppins,Inter,sans-serif!important;color:#e2bd63}
+.tsl .rider{display:inline-block;animation:ride 9s infinite}
+@keyframes ride{0%{transform:translateX(-120px) scaleX(-1)}9%,100%{transform:none scaleX(-1)}}
+.tsl .w{display:inline-block;opacity:0;animation:wd 9s infinite;animation-delay:calc(.35s + var(--i)*.12s)}
+@keyframes wd{0%{opacity:0;transform:translateY(-12px) rotate(-10deg)}5%{opacity:1;transform:translateY(2px)}7%,44%{opacity:1;transform:none}48%,100%{opacity:0}}
+.tsl .spark{display:inline-block;animation:spk 1.6s infinite}
+@keyframes spk{50%{transform:scale(1.35) rotate(20deg)}}
+@media(max-width:767px){.top{height:30px}.top .tsl{font-size:12.5px!important;width:auto}.top>.tann{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.top>.tsl,.top>.tann,.tsl .w,.tsl .rider{animation:none!important;opacity:1}.top>.tann{display:none}}
+/* intro rider */
+#intro .road{width:min(320px,80vw);height:30px;border-bottom:2px dashed #c9a227;position:relative;overflow:hidden;opacity:0;animation:slg .4s .5s forwards}
+#intro .road span{position:absolute;bottom:2px;left:0;font-size:24px;transform:scaleX(-1);animation:drive 1.7s .6s cubic-bezier(.4,0,.3,1) both}
+@keyframes drive{from{left:-40px}to{left:calc(100% - 4px)}}
+/* order journey */
+.xjrn{background:linear-gradient(180deg,#faf8f3,#f4ecdc);padding:46px 0 52px;margin-top:30px;border-top:1px solid #ece3d1}
+.xjrn h2{text-align:center;font-size:clamp(22px,4vw,30px);margin:0 0 6px}.jsub{text-align:center;color:#555;margin:0 0 30px;font-size:14.5px}.jsub b{color:#8a6420}
+.jt{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.jline{position:absolute;left:8%;right:8%;top:27px;height:4px;border-radius:4px;background:#e6dbc4}
+.jfill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:linear-gradient(90deg,#e2bd63,#b8892e);transition:width 4.2s linear}
+.jtruck{position:absolute;top:-24px;left:0;font-size:26px;font-style:normal;transform:translateX(-50%) scaleX(-1);transition:left 4.2s linear}
+.xjrn.go .jfill{width:100%}.xjrn.go .jtruck{left:100%}
+.js{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.45;transition:opacity .4s,transform .4s}
+.js span{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#fff;border:2px solid #e6dbc4;box-shadow:0 4px 14px rgba(0,0,0,.05);transition:border-color .4s,background .4s,transform .4s}
+.js b{font:700 13.5px Poppins,Inter,sans-serif}.js small{font-size:11.5px;color:#666;line-height:1.35}
+.js.on{opacity:1}.js.on span{border-color:#c9a227;background:#fff7e2;transform:scale(1.08)}
+@media(max-width:767px){
+ .jt{grid-template-columns:1fr;gap:18px;padding-left:70px}
+ .jline{left:27px;right:auto;top:20px;bottom:20px;width:4px;height:auto}
+ .jfill{width:4px!important;height:0;transition:height 4.2s linear}.xjrn.go .jfill{height:100%}
+ .jtruck{left:29px;top:0;transform:translate(-50%,-50%) scaleX(-1);transition:top 4.2s linear;z-index:2}.xjrn.go .jtruck{left:29px;top:100%}
+ .js{display:grid;grid-template-columns:54px 1fr;column-gap:14px;align-items:center;text-align:left;margin-left:-70px}.js span{grid-row:1/3;height:54px;width:54px}.js b{align-self:end}.js small{align-self:start}
+}
 </style></head>
 <body>
-<div id="intro" aria-hidden="true"><div class="in2"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span><i>ordershorder<b>.shop</b></i></span></div><p class="slg">&#128722; <i>Order Karo Baki Ham Sambhal Len Gy</i> &#128230;&#10024;</p><div class="icn"><span>&#128666; Fast delivery</span><span>&#128181; Cash on delivery</span><span>&#9989; Checked by hand</span></div></div>
+<div id="intro" aria-hidden="true"><div class="in2"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span><i>ordershorder<b>.shop</b></i></span></div><p class="slg">&#128722; <i>Order Karo Baki Ham Sambhal Len Gy</i> &#128230;&#10024;</p><div class="road"><span>&#128757;</span></div><div class="icn"><span>&#128666; Fast delivery</span><span>&#128181; Cash on delivery</span><span>&#9989; Checked by hand</span></div></div>
 
 <style>
 .top{background:var(--ink);color:var(--bg);font-size:13.5px;text-align:center;padding:8px 16px}
@@ -438,6 +477,15 @@ footer p{opacity:.75;margin:0;max-width:36ch}
  </div>
 </section>
 <section class="xstore wrap" id="visit"><div><h2>Order from Lahore, delivered across Pakistan</h2><p>We ship from Hall Road, Hassan Center, Lahore. Order on the site or on WhatsApp, and we confirm every order with you before it ships.</p></div><div class="btns"><a class="btn acc" href="https://wa.me/923399820339">Chat on WhatsApp</a><a class="btn" href="#shop">Browse all products</a></div></section>
+<section class="xjrn" id="journey"><div class="wrap"><h2>How your order reaches you</h2><p class="jsub"><b>Order Karo Baki Ham Sambhal Len Gy.</b> Here is what happens after you order.</p>
+<div class="jt"><div class="jline"><b class="jfill"></b><i class="jtruck">&#128666;</i></div>
+<div class="js"><span>&#128722;</span><b>Order placed</b><small>On the website or WhatsApp</small></div>
+<div class="js"><span>&#9989;</span><b>Confirmed</b><small>We confirm it with you on WhatsApp</small></div>
+<div class="js"><span>&#128230;</span><b>Checked and packed</b><small>Tested and packed in Lahore</small></div>
+<div class="js"><span>&#127981;</span><b>Courier hub</b><small>Handed to the courier with tracking</small></div>
+<div class="js"><span>&#128739;</span><b>On the way</b><small>City to city, straight to you</small></div>
+<div class="js"><span>&#127968;</span><b>Delivered</b><small>Pay cash at your door</small></div>
+</div></div></section>
 <footer>
  <div class="wrap">
   <div class="fg">
@@ -1192,5 +1240,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(
    document.getElementById('shop')?.scrollIntoView({behavior:'smooth'})}
  },true);
 })();
-</script><script>addEventListener('load',()=>{try{window.osRows&&osRows()}catch(e){}})</script></body>
+</script><script>addEventListener('load',()=>{try{window.osRows&&osRows()}catch(e){}})</script><script id="os-anim-js">
+(function(){
+ function split(){document.querySelectorAll('.tsl').forEach(function(t){var i=t.querySelector('i');if(!i)return;var txt=i.textContent.trim();
+  t.innerHTML='<span class="rider">&#128757;</span> <i>'+txt.split(/\s+/).map(function(w,k){return '<span class="w" style="--i:'+k+'">'+w.replace(/[<>&]/g,'')+'</span>'}).join(' ')+'</i> <span class="spark">&#10024;</span>';});}
+ split();
+ var t=document.querySelector('.top .tsl');if(t)new MutationObserver(function(){if(!t.querySelector('.w'))split()}).observe(t,{childList:true,subtree:true,characterData:true});
+ var j=document.getElementById('journey');if(!j)return;var st=[].slice.call(j.querySelectorAll('.js')),timers=[],run=false;
+ function play(){if(run)return;run=true;j.classList.remove('go');st.forEach(function(s){s.classList.remove('on')});void j.offsetWidth;
+  j.classList.add('go');st.forEach(function(s,k){timers.push(setTimeout(function(){s.classList.add('on')},k*800))});
+  timers.push(setTimeout(function(){run=false;if(vis)setTimeout(play,2600)},4800));}
+ var vis=false;new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)play()},{threshold:.35}).observe(j);
+})();
+</script></body>
 </html>
