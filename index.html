@@ -209,6 +209,11 @@ header .menu{display:grid!important;order:25}
 .top{position:sticky!important;top:0;z-index:45}
 header{position:sticky!important;top:34px;z-index:40;transition:transform .3s ease}
 header.hid{transform:translateY(-100%)}
+.top .tsr{position:absolute;right:6px;top:50%;z-index:3;width:28px;height:28px;margin-top:-14px;border:0;border-radius:50%;background:#e2bd63;display:grid;place-items:center;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 0 0 6px var(--ink,#111)}
+.top .tsr svg{width:15px;height:15px;fill:none;stroke:#111;stroke-width:2.4;stroke-linecap:round}
+body.hdhid .top .tsr{opacity:1;transform:none;pointer-events:auto}
+@media(min-width:768px){.top .tsr{right:max(14px,calc((100vw - 1240px)/2 + 16px))}}
+@media(max-width:767px){.top .tsr{width:22px;height:22px;margin-top:-11px}.top .tsr svg{width:12px;height:12px}}
 @media(max-width:767px){header{top:26px}}
 </style></head>
 <body>
@@ -1310,7 +1315,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(
  wrap();sync();new MutationObserver(function(){wrap();sync()}).observe(document.querySelector('.top'),{childList:true,subtree:true});
 })();
 </script><script>
-(function(){var hd=document.querySelector('header'),mn=document.getElementById('mnav');if(!hd)return;var last=scrollY,tk=false;
+(function(){var hd=document.querySelector('header'),mn=document.getElementById('mnav'),tp=document.querySelector('.top');if(!hd)return;var last=scrollY,tk=false;
+ if(tp){var b=document.createElement('button');b.className='tsr';b.type='button';b.setAttribute('aria-label','Search products');b.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';tp.appendChild(b);
+  b.addEventListener('click',function(){hd.classList.remove('hid');document.body.classList.remove('hdhid');last=scrollY;var q=document.getElementById('q');if(q)setTimeout(function(){q.focus({preventScroll:true})},50)});}
+ new MutationObserver(function(){document.body.classList.toggle('hdhid',hd.classList.contains('hid'))}).observe(hd,{attributes:true,attributeFilter:['class']});
  addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var y=scrollY;
   if(mn&&mn.classList.contains('on')||document.activeElement&&hd.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'){hd.classList.remove('hid');last=y;return}
   if(y>last+6&&y>160)hd.classList.add('hid');else if(y<last-6||y<120)hd.classList.remove('hid');
