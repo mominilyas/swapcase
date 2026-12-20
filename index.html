@@ -105,7 +105,7 @@ header .hd{flex-wrap:wrap}
 .pc .btn2 .add.buy{flex:1;min-width:0;height:36px;margin:0!important;padding:0 6px!important;border-radius:999px!important;background:#111!important;color:#f3dfa8!important;font:600 12.5px Poppins,Inter,sans-serif!important;white-space:nowrap;letter-spacing:.01em;box-shadow:0 3px 10px rgba(0,0,0,.15)}
 .pc .btn2 .add.buy:hover{background:#000!important;color:#ffd77a!important}
 @media(max-width:380px){.cic{flex-basis:30px;width:30px;height:30px}.pc .btn2 .add.buy{font-size:11.5px!important;height:32px}}
-</style><style id="os-mob">#pBox .ma{display:grid!important;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}#pBox .ma .qty{grid-column:1;grid-row:1;margin:0}#pBox .ma .heart{grid-column:3;grid-row:1}#pBox #buyP,#pBox #addP{grid-column:1/-1;width:100%;height:50px;border-radius:999px;font:600 15px Poppins,Inter,sans-serif;white-space:nowrap;margin:0;justify-content:center}#pBox #buyP{grid-row:2;background:#111!important;color:#f3dfa8!important;box-shadow:0 6px 18px rgba(0,0,0,.18)}#pBox #addP{grid-row:3;background:linear-gradient(135deg,#e2bd63,#b8892e)!important;color:#111!important;border:0}
+</style><style id="os-set">.paynote{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#f4ecdc;font-size:13px;line-height:1.45;white-space:pre-line}#contact .xsoc a{display:inline}</style><style id="os-mob">#pBox .ma{display:grid!important;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}#pBox .ma .qty{grid-column:1;grid-row:1;margin:0}#pBox .ma .heart{grid-column:3;grid-row:1}#pBox #buyP,#pBox #addP{grid-column:1/-1;width:100%;height:50px;border-radius:999px;font:600 15px Poppins,Inter,sans-serif;white-space:nowrap;margin:0;justify-content:center}#pBox #buyP{grid-row:2;background:#111!important;color:#f3dfa8!important;box-shadow:0 6px 18px rgba(0,0,0,.18)}#pBox #addP{grid-row:3;background:linear-gradient(135deg,#e2bd63,#b8892e)!important;color:#111!important;border:0}
 @media(max-width:767px){
 .bn .btn{white-space:normal;font-size:12px!important;padding:8px 14px!important;max-width:100%;line-height:1.2}.bn .btn~.btn{display:none!important}
 .bn-track{min-height:225px!important}
@@ -574,6 +574,7 @@ function applySheet(rows){
   if(/^[a-z]+$/.test(pat||''))o.pat=pat;
   if(fits.includes('17'))o.m='i17';else if(fits.includes('iphone'))o.m='iPhone';
   if(o.m&&!String(r['Brands']||'').trim())o.br=['apple'];
+  const pm=String(r['Phone models']||'').split(',').map(x=>x.trim()).filter(Boolean);if(pm.length){M['x'+id]=pm.map(x=>esc(x));o.m='x'+id;if(!String(r['Brands']||'').trim())o.br=[...new Set(pm.map(x=>/^iphone/i.test(x)?'apple':/^(redmi|poco|xiaomi)/i.test(x)?'xiaomi':x.split(' ')[0].toLowerCase()))]}
   if(old>price)o.o=old;
   if(/^(hot|new|bestseller)$/i.test(r['Badge']||''))o.b=r['Badge'][0].toUpperCase()+r['Badge'].slice(1).toLowerCase();
   if(/^y/i.test(r['Price starts from']||''))o.f=1;
@@ -668,7 +669,7 @@ function grid(){
  $('#count').textContent=L.length+(L.length===1?' product':' products')+(q?` matching “${st.q}”`:'');
  $('#grid').innerHTML=L.length?L.map(p=>{
   const badge=p.b==='Hot'?`<span class="badge h">Hot</span>`:p.o?`<span class="badge s">Sale</span>`:p.b?`<span class="badge">${p.b}</span>`:'';
-  const dev=p.m==='i17'?'iPhone 17 Pro Max':p.m?`All ${M[p.m].length} iPhone models`:p.k==='audio'?'Wireless earbuds · charging case':'Works with most phones';
+  const dev=p.m==='i17'?'iPhone 17 Pro Max':p.m?`${String(p.m).startsWith('x')?(M[p.m].length===1?M[p.m][0]:M[p.m].length+' phone models'):'All '+M[p.m].length+' iPhone models'}`:p.k==='audio'?'Wireless earbuds · charging case':'Works with most phones';
   return `<article class="pc rv"><button class="art" data-open="${p.id}" style="${tint(p)}" aria-label="View ${p.n}">${art(p)}</button>${badge}
   <button class="heart" data-wish="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="Save to wishlist"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
   <h3>${p.n}</h3><div class="d">${dev}</div>
@@ -693,7 +694,7 @@ function drawP(){
  <div class="art" style="${tint(p,ci)}">${cur.v?`<img src="${cur.v}" alt="${p.n}">`:art(p,ci)}${p.img?`<div class="thumbs">${views(p).map(v=>`<button data-v="${v.s}" ${v.ci!=null?`data-vc="${v.ci}"`:''} aria-label="View photo" aria-pressed="${(cur.v||p.img[ci])===v.s}"><img src="${v.s}" alt=""></button>`).join('')}</div>`:''}</div>
  <div class="mi"><div class="d">${G.find(x=>x[0]===p.g[0])[1]}</div><h3>${p.n}</h3>
  <div class="pr">${p.f?'<small style="font-weight:500">From </small>':''}${rs(p.p)}${p.o?`<s>${rs(p.o)}</s>`:''}</div><p>${p.d}</p>
- ${p.m?`<div class="lab">Your iPhone model</div><select id="mSel">${M[p.m].map((m,i)=>`<option value="${i}" ${i===cur.mi?'selected':''}>${m}</option>`).join('')}</select>`:''}
+ ${p.m?`<div class="lab">Your phone model</div><select id="mSel">${M[p.m].map((m,i)=>`<option value="${i}" ${i===cur.mi?'selected':''}>${m}</option>`).join('')}</select>`:''}
  <div class="lab">Colour: ${p.col[ci][0]}</div><div class="sw">${p.col.map((c,i)=>`<button data-ci="${i}" aria-pressed="${i===ci}" aria-label="${c[0]}" style="background:${c[1]}"></button>`).join('')}</div>
  <ul>${feats.map(f=>`<li>${f}</li>`).join('')}</ul>
  <div class="ma"><div class="qty"><button data-q="-1" aria-label="Less">−</button><span>${q}</span><button data-q="1" aria-label="More">+</button></div>
@@ -718,7 +719,7 @@ function addCart(p,ci=0,mi=0,q=1){
  if(ex)ex.q=Math.min(10,ex.q+q);else cart.push({key,id:p.id,ci,model,q});
  save('vt_cart',cart);badges();toast(`Added ${p.n}${model?' · '+model:''}`);
 }
-const PROMOS={},FREE=1000,FEE=200;
+const PROMOS={};let FREE=1000,FEE=200;
 function totals(){
  const sub=cart.reduce((s,x)=>s+P.find(p=>p.id===x.id).p*x.q,0);
  const disc=PROMOS[promo]?Math.round(sub*PROMOS[promo]):0;
@@ -755,7 +756,7 @@ function checkout(){
  <div class="fld" style="margin-top:10px"><label>City<input name="ct" required autocomplete="address-level2" value="Lahore"></label><label>Email (optional)<input name="em" type="email" autocomplete="email"></label></div>
  <label class="full">Delivery address<textarea name="ad" required autocomplete="street-address"></textarea></label>
  <div class="lab">Payment</div>
- <div class="pay"><label><input type="radio" name="pay" value="Cash on delivery" checked> Cash on delivery</label><label><input type="radio" name="pay" value="Bank transfer / JazzCash / Easypaisa"> Bank transfer / JazzCash / Easypaisa</label></div>
+ <div class="pay">${payList().map((x,i)=>`<label><input type="radio" name="pay" value="${esc(x)}" ${i?'':'checked'}> ${esc(x)}</label>`).join('')}</div>${String(SET.payment_details||'').trim()?`<p class="paynote">${esc(String(SET.payment_details).trim())}</p>`:''}
  <button class="btn acc" style="width:100%;margin-top:16px">Place order · ${rs(t.tot)}</button>
  <div class="note">Your order is sent to Ordershorder.shop on WhatsApp, and we confirm it with you there.</div></form>
  <div class="sum"><h3 style="font-size:20px;margin-bottom:10px">Order summary</h3>
@@ -767,7 +768,7 @@ function checkout(){
   e.preventDefault();const F=new FormData(e.target),no='OS-'+String(Date.now()).slice(-6),T=totals();
   const lines=cart.map(x=>{const p=P.find(q=>q.id===x.id);return `• ${x.q} × ${p.n}${x.model?' ('+x.model+')':''}${p.col.length>1?' – '+p.col[x.ci][0]:''} – ${rs(p.p*x.q)}`}).join('\n');
   const msg=`New order ${no}\n\n${lines}\n\nSubtotal: ${rs(T.sub)}\nDelivery: ${T.ship?rs(T.ship):'Free'}\nTotal: ${rs(T.tot)}\n\nName: ${F.get('nm')}\nPhone: ${F.get('ph')}\nCity: ${F.get('ct')}\nAddress: ${F.get('ad')}${F.get('em')?'\nEmail: '+F.get('em'):''}\nPayment: ${F.get('pay')}`;
-  const url='https://wa.me/923399820339?text='+encodeURIComponent(msg);
+  const url='https://wa.me/'+waNum()+'?text='+encodeURIComponent(msg);
   if(SHEET_API)try{fetch(SHEET_API,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({no,name:F.get('nm'),phone:F.get('ph'),city:F.get('ct'),address:F.get('ad'),email:F.get('em')||'',payment:F.get('pay'),items:lines.replace(/<[^>]*>/g,''),subtotal:T.sub,delivery:T.ship,total:T.tot})})}catch(e){}
   cart=[];save('vt_cart',cart);badges();
   $('#cBox').innerHTML=`<button class="ib x" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="done"><div class="ok"><svg class="ico" viewBox="0 0 24 24" style="width:34px;height:34px"><path d="m5 12 5 5 9-10"/></svg></div><h3 style="font-size:28px">One last step</h3><p style="color:var(--mut);max-width:44ch;margin:10px auto 22px">Tap below to send order <b>${no}</b> to us on WhatsApp. We’ll confirm your order and delivery there.</p><a class="btn" style="background:#25d366;color:#fff" href="${url}">Send order on WhatsApp</a><p class="note">WhatsApp: +92 339 9820339</p></div>`;
@@ -860,7 +861,30 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScrol
 addEventListener('resize',onScroll);
 
 badges();grid();onScroll();bgo(0);
-if(SHEET_API)fetch(SHEET_API).then(r=>r.json()).then(d=>{if(applySheet(d.products)){try{localStorage.setItem('os_sheet',JSON.stringify(d.products))}catch(e){}cart=cart.filter(x=>P.some(p=>p.id===x.id));badges();grid();window.osRows&&osRows()}}).catch(()=>{});
+let SET={};const SNOW={phone:'+92 339 9820339',addr:'Hall Road, Hassan Center, Lahore',free:'Rs 1,000'};
+function waNum(){const w=String(SET.whatsapp||'').replace(/\D/g,'');return w.length>=10?w:'923399820339'}
+function payList(){const a=String(SET.payment_methods||'').split(',').map(x=>x.trim()).filter(Boolean);return a.length?a:['Cash on delivery','Bank transfer / JazzCash / Easypaisa']}
+function applySettings(s){
+ if(!s||typeof s!=='object')return;SET=s;
+ const num=v=>{const t=String(v??'').trim();if(t==='')return null;const x=parseFloat(t.replace(/[^\d.]/g,''));return isFinite(x)?x:null};
+ if(num(s.free_delivery_over)!==null)FREE=num(s.free_delivery_over);
+ if(num(s.delivery_fee)!==null)FEE=num(s.delivery_fee);
+ const wa=waNum();document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+wa)});
+ const ph=String(s.phone_display||'').trim(),ad=String(s.address||'').trim(),fr=rs(FREE);
+ const rep=[[SNOW.phone,ph],[SNOW.addr,ad],['above '+SNOW.free,'above '+fr]];
+ const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+ ns.forEach(n=>{if(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('script,style'))return;let t=n.nodeValue;const o=t;rep.forEach(([a,b])=>{if(a&&b&&a!==b)t=t.split(a).join(b)});if(t!==o)n.nodeValue=t});
+ if(ph)SNOW.phone=ph;if(ad)SNOW.addr=ad;SNOW.free=fr;
+ const top=document.querySelector('.top');const an=String(s.announcement||'').trim();if(top&&an)top.textContent=an;
+ const ok=u=>/^https:\/\/[^\s"'<>]+$/i.test(String(u||'').trim());
+ const links=[['Facebook',s.facebook],['Instagram',s.instagram],['YouTube',s.youtube],['TikTok',s.tiktok]].filter(([k,u])=>ok(u)).map(([k,u])=>`<a href="${esc(String(u).trim())}" target="_blank" rel="noopener">${k}</a>`);
+ const soc=document.querySelector('.xstrip .soc');if(soc)soc.innerHTML=links.join('');
+ document.querySelectorAll('#contact a').forEach(a=>{if(/Facebook/.test(a.textContent)&&!/^https?:/.test(a.getAttribute('href')||'')){const sp=document.createElement('span');sp.className='xsoc';a.replaceWith(sp)}});
+ document.querySelectorAll('#contact .xsoc').forEach(sp=>{sp.innerHTML=links.join(' · ');sp.style.display=links.length?'':'none'});
+ const pm=payList();const xp=document.querySelector('#contact .xpay');if(xp)xp.innerHTML=pm.map(x=>`<span>${esc(x)}</span>`).join('');
+}
+try{applySettings(JSON.parse(localStorage.getItem('os_set')||'null'))}catch(e){}
+if(SHEET_API)fetch(SHEET_API).then(r=>r.json()).then(d=>{if(d&&d.settings){applySettings(d.settings);try{localStorage.setItem('os_set',JSON.stringify(d.settings))}catch(e){}}if(applySheet(d.products)){try{localStorage.setItem('os_sheet',JSON.stringify(d.products))}catch(e){}cart=cart.filter(x=>P.some(p=>p.id===x.id));badges();grid();window.osRows&&osRows()}}).catch(()=>{});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 {const X={P:()=>P,art:()=>art,tint:()=>tint,rs:()=>rs,M:()=>M,st:()=>st,grid:()=>grid,openP:()=>openP,addCart:()=>addCart,checkout:()=>checkout,go:()=>go,G:()=>G,K:()=>K,save:()=>save,badges:()=>badges,toast:()=>toast,cart:()=>cart,applySheet:()=>applySheet,wish:()=>wish};for(const k in X)if(!(k in window))Object.defineProperty(window,k,{get:X[k],configurable:true});}
 }
@@ -1111,7 +1135,7 @@ footer .logo span{color:#fff!important}
  if(xc)xc.innerHTML=CATS.map(([g,n,img])=>`<button class="xcat" data-go="${g}"><i>${g==='Brands'?'<svg viewBox="0 0 40 40"><rect x="12" y="4" width="16" height="32" rx="4" fill="#111"/><rect x="14" y="8" width="12" height="22" rx="1.5" fill="#c9a227"/></svg>':img?`<img src="${img}" alt="" loading="lazy">`:(()=>{const p=P.find(x=>x.g.includes(g)&&!x.cu);return p?art(p):''})()}</i><span>${n}</span></button>`).join('');
  const card=p=>{
   const badge=p.b==='Hot'?`<span class="badge h">Hot</span>`:p.o?`<span class="badge s">Sale</span>`:p.b?`<span class="badge">${p.b}</span>`:'';
-  const dev=p.m==='i17'?'iPhone 17 Pro Max':p.m?`All ${M[p.m].length} iPhone models`:p.k==='audio'?'Wireless earbuds':'Works with most phones';
+  const dev=p.m==='i17'?'iPhone 17 Pro Max':p.m?`${String(p.m).startsWith('x')?(M[p.m].length===1?M[p.m][0]:M[p.m].length+' phone models'):'All '+M[p.m].length+' iPhone models'}`:p.k==='audio'?'Wireless earbuds':'Works with most phones';
   return `<article class="pc"><button class="art" data-open="${p.id}" style="${tint(p)}" aria-label="View ${p.n}">${art(p)}</button>${badge}
   <h3>${p.n}</h3><div class="d">${dev}</div>
   <div class="row"><div class="pr">${p.f?'<small style="font-weight:500">From </small>':''}${rs(p.p)}${p.o?`<s>${rs(p.o)}</s>`:''}</div></div>
