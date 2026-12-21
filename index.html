@@ -1322,7 +1322,7 @@ footer .logo span{color:#fff!important}
 </script>
 <script id="os-buy-js">
 document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const p=P.find(x=>x.id===+b.dataset.buy);if(!p)return;
- if(p.m){openP(p.id);toast('Pick your iPhone model, then tap Buy now')}else{addCart(p);checkout()}});
+ if(p.m){openP(p.id)}else{addCart(p);checkout()}});
 </script>
 <style id="os-buy-css">.xcat i svg{width:80%;height:80%}.btn2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}.btn2 .add{margin:0;padding-left:6px;padding-right:6px}.pc .add.buy{background:var(--grad)!important;color:#141414!important}.pc .add.buy:hover{filter:brightness(1.06)}.pc h3{margin-top:10px}</style>
 <script id="os-brand-js">
