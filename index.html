@@ -238,6 +238,40 @@ html body .pc .btn2 button.add.buy,html body .btn2 button.add.buy{font-size:10.5
 @media(max-width:767px){.hot .go{font-size:11px!important;padding:0 10px!important;white-space:nowrap}}
 .bn-t p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .bn-a svg{height:min(60vh,420px);width:auto}
+#pBox>.art{aspect-ratio:auto!important;min-height:440px!important;height:auto;align-self:stretch;overflow:hidden;position:relative}
+#pBox>.art>img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-height:none!important;padding:5% 6% 92px!important}
+#pBox>.art .thumbs{z-index:2}
+@media(max-width:767px){#pBox>.art{height:min(84vw,340px)!important}#pBox>.art>img{padding:4% 6% 84px!important}#pBox>.art .thumbs button{width:44px;height:54px}}
+</style><style id="os-pop">
+#zoomv{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.92);display:none;align-items:center;justify-content:center;touch-action:pinch-zoom}
+#zoomv.on{display:flex}
+#zoomv img,#zoomv svg{max-width:96vw;max-height:86vh;object-fit:contain;background:#f6f3ec;border-radius:12px}
+#zoomv button{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:22px;line-height:1}
+#zoomv small{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ddd;font-size:12px}
+#pBox>.art>img,#pBox>.art>svg{cursor:zoom-in}
+@media(max-width:767px){
+ #pm.modal{padding:10px;align-items:end}
+ #pBox.mbox{border-radius:18px!important;max-height:88vh!important;width:100%!important}
+ #pBox>.art{height:auto!important;min-height:0!important;padding:12px 12px 6px!important;display:block!important}
+ #pBox>.art>img{position:static!important;display:block;margin:0 auto;width:auto!important;max-width:100%!important;height:190px!important;padding:0!important}
+ #pBox>.art>svg{display:block;margin:0 auto;height:190px!important;width:auto}
+ #pBox>.art .thumbs{position:static!important;margin-top:8px;justify-content:flex-start;padding-bottom:2px}
+ #pBox>.art .thumbs button{width:40px!important;height:48px!important;border-radius:8px}
+ #pBox .x{width:36px!important;height:36px!important;top:8px!important;right:8px!important;z-index:3}
+ #pBox .mi{padding:12px 16px 16px!important}
+ #pBox .mi .d{font-size:11.5px}
+ #pBox .mi h3{font-size:17px!important;line-height:1.25;margin:2px 0 4px!important}
+ #pBox .mi .pr{font-size:17px!important}
+ #pBox .mi p{font-size:13px!important;line-height:1.45;margin:6px 0!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ #pBox .lab{font-size:12.5px!important;margin:8px 0 4px!important}
+ #pBox .mi select{height:40px!important}
+ #pBox .sw button{width:28px!important;height:28px!important}
+ #pBox .mi ul{display:none}
+ #pBox .mi .pr s{display:inline;margin-left:8px;font-size:13px}
+ #pBox .ma{gap:8px!important}
+ #pBox #buyP,#pBox #addP{height:42px!important;font-size:13.5px!important}
+ #pBox .qty button{width:32px;height:32px}
+}
 </style></head>
 <body>
 <div id="intro" aria-hidden="true"><div class="in2"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span><i>ordershorder<b>.shop</b></i></span></div><p class="slg">&#128722; <i>Order Karo Baki Ham Sambhal Len Gy</i> &#128230;&#10024;</p><div class="road"><span><svg class="mas" viewBox="0 0 44 44" aria-hidden="true"><g class="lg1"><rect x="14" y="32" width="4.5" height="9" rx="2.2" fill="#141414"/></g><g class="lg2"><rect x="22" y="32" width="4.5" height="9" rx="2.2" fill="#141414"/></g><circle cx="20" cy="22" r="12.5" fill="#e2bd63" stroke="#8a6420" stroke-width="1.5"/><path d="M8.5 17a11.5 9 0 0 1 23 0z" fill="#141414"/><rect x="6" y="15.5" width="20" height="3" rx="1.5" fill="#141414"/><g class="eyes"><ellipse cx="16" cy="22.5" rx="2.2" ry="2.7" fill="#141414"/><ellipse cx="24.5" cy="22.5" rx="2.2" ry="2.7" fill="#141414"/><circle cx="16.7" cy="21.6" r=".8" fill="#fff"/><circle cx="25.2" cy="21.6" r=".8" fill="#fff"/></g><path d="M16.5 27.5q3.8 3 7.6 0" stroke="#141414" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="arm"><path d="M31 25l9-6" stroke="#8a6420" stroke-width="3.2" stroke-linecap="round"/><circle cx="40.5" cy="18.6" r="2" fill="#e2bd63" stroke="#8a6420"/></g></svg></span></div><div class="icn"><span>&#128666; Fast delivery</span><span>&#128181; Cash on delivery</span><span>&#9989; Checked by hand</span></div></div>
@@ -270,8 +304,8 @@ nav.main a:hover{background:var(--card)}
 .mnav input{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px;margin-bottom:6px}
 </style>
 <div id="prog"></div>
-<div class="xstrip"><div class="wrap"><span><a href="https://wa.me/923399820339">WhatsApp +92 339 9820339</a> · Hall Road, Lahore</span><span class="soc xpg"><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></span><span class="soc"><a href="#contact">Facebook</a><a href="#contact">Instagram</a><a href="#contact">YouTube</a></span></div></div>
-<div class="top"><b class="tsl">&#128722; <i>Order Karo Baki Ham Sambhal Len Gy</i> &#10024;</b><span class="tann">Free shipping on orders above Rs 1,000 · 7-day free returns · Order on WhatsApp <b>+92 339 9820339</b></span></div>
+<div class="xstrip"><div class="wrap"><span><a href="https://wa.me/923399820339">WhatsApp <span data-set="phone">+92 339 9820339</span></a> · Hall Road, Lahore</span><span class="soc xpg"><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></span><span class="soc"><a href="#contact">Facebook</a><a href="#contact">Instagram</a><a href="#contact">YouTube</a></span></div></div>
+<div class="top"><b class="tsl">&#128722; <i>Order Karo Baki Ham Sambhal Len Gy</i> &#10024;</b><span class="tann">Free shipping on orders above Rs 1,000 · 7-day free returns · Order on WhatsApp <b><span data-set="phone">+92 339 9820339</span></b></span></div>
 <header>
  <div class="wrap hd">
   <button class="ib menu" id="menuBtn" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -546,7 +580,7 @@ footer p{opacity:.75;margin:0;max-width:36ch}
   <form class="nf" id="nform"><input type="email" required placeholder="Your email address" aria-label="Email address"><button class="btn acc">Subscribe</button></form>
  </div>
 </section>
-<section class="xstore wrap" id="visit"><div><h2>Order from Lahore, delivered across Pakistan</h2><p>We ship from Hall Road, Hassan Center, Lahore. Order on the site or on WhatsApp, and we confirm every order with you before it ships.</p></div><div class="btns"><a class="btn acc" href="https://wa.me/923399820339">Chat on WhatsApp</a><a class="btn" href="#shop">Browse all products</a></div></section>
+<section class="xstore wrap" id="visit"><div><h2>Order from Lahore, delivered across Pakistan</h2><p>We ship from <span data-set="address">Hall Road, Hassan Center, Lahore</span>. Order on the site or on WhatsApp, and we confirm every order with you before it ships.</p></div><div class="btns"><a class="btn acc" href="https://wa.me/923399820339">Chat on WhatsApp</a><a class="btn" href="#shop">Browse all products</a></div></section>
 <section class="xjrn" id="journey"><div class="wrap"><h2>How your order reaches you</h2><p class="jsub"><b>Order Karo Baki Ham Sambhal Len Gy.</b> Here is what happens after you order.</p>
 <div class="jt"><div class="jline"><b class="jfill"></b><i class="jtruck">&#128666;</i></div>
 <div class="js"><span>&#128722;</span><b>Order placed</b><small>On the website or WhatsApp</small></div>
@@ -562,7 +596,7 @@ footer p{opacity:.75;margin:0;max-width:36ch}
    <div><a class="logo" href="#top"><img class="mono" src="logo.webp" alt="" width="42" height="42" decoding="async"><span>ordershorder<b>.shop</b></span></a><p>Premium phone accessories. Covers, earbuds, screen protectors and camera lenses, shipped across Pakistan from Hall Road, Lahore.</p></div>
    <div><h4>Shop</h4><a href="#shop" data-go="Covers">Phone covers</a><a href="#shop" data-go="Earbuds">Earbuds</a><a href="#shop" data-go="Watch">Smartwatches</a><a href="#shop" data-go="Power">Power banks</a><a href="#shop" data-go="Cable">Cables</a><a href="#shop" data-go="Protect">Screen protectors</a><a href="#shop" data-go="Lens">Camera lens</a><a href="#shop" data-go="Acc">Accessories</a></div>
    <div><h4>Help</h4><a href="https://wa.me/923399820339">Track my order</a><a href="shipping-returns.html#shipping">Shipping & delivery</a><a href="shipping-returns.html#returns">7-day returns & refunds</a><a href="privacy.html">Privacy policy</a><a href="about.html">About us</a><a href="blog.html">Blog</a><a href="contact.html">Contact us</a></div>
-   <div id="contact"><h4>Contact</h4><a href="https://wa.me/923399820339">WhatsApp: +92 339 9820339</a><a href="#contact">Hall Road, Hassan Center, Lahore</a><a href="#contact">Facebook · Instagram · YouTube</a><div class="xpay"><span>Cash on delivery</span><span>Bank transfer</span><span>JazzCash</span><span>Easypaisa</span></div></div>
+   <div id="contact"><h4>Contact</h4><a href="https://wa.me/923399820339">WhatsApp: <span data-set="phone">+92 339 9820339</span></a><a href="#contact"><span data-set="address">Hall Road, Hassan Center, Lahore</span></a><a href="#contact">Facebook · Instagram · YouTube</a><div class="xpay"><span>Cash on delivery</span><span>Bank transfer</span><span>JazzCash</span><span>Easypaisa</span></div></div>
   </div>
   <div class="fb"><span>© 2026 Ordershorder.shop. All rights reserved.</span><span>Prices in Pakistani rupees</span></div>
  </div>
@@ -1016,6 +1050,9 @@ function applySettings(s){
  document.querySelectorAll('#contact a').forEach(a=>{if(/Facebook/.test(a.textContent)&&!/^https?:/.test(a.getAttribute('href')||'')){const sp=document.createElement('span');sp.className='xsoc';a.replaceWith(sp)}});
  document.querySelectorAll('#contact .xsoc').forEach(sp=>{sp.innerHTML=links.join(' · ');sp.style.display=links.length?'':'none'});
  const pm=payList();const xp=document.querySelector('#contact .xpay');if(xp)xp.innerHTML=pm.map(x=>`<span>${esc(x)}</span>`).join('');
+ document.querySelectorAll('[data-set=phone]').forEach(e=>{if(ph)e.textContent=ph});document.querySelectorAll('[data-set=address]').forEach(e=>{if(ad)e.textContent=ad});
+ const tel=ph.replace(/[^\d+]/g,'');if(tel.length>=10)document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href='tel:'+tel);
+ if(top&&an&&ph){const t2=an.replace(/(\+?92|0)[\s-]?3\d{2}[\s-]?\d{7}/g,ph);if(top.textContent!==t2)top.textContent=t2}
 }
 try{applySettings(JSON.parse(localStorage.getItem('os_set')||'null'))}catch(e){}
 if(SHEET_API)fetch(SHEET_API).then(r=>r.json()).then(d=>{if(d&&d.settings){applySettings(d.settings);try{localStorage.setItem('os_set',JSON.stringify(d.settings))}catch(e){}}if(applySheet(d.products)){try{localStorage.setItem('os_sheet',JSON.stringify(d.products))}catch(e){}cart=cart.filter(x=>P.some(p=>p.id===x.id));badges();grid();window.osRows&&osRows();window.osHot&&osHot();window.osBanner&&osBanner()}}).catch(()=>{});
@@ -1349,6 +1386,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(
   b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});var q=document.getElementById('q');if(q)setTimeout(function(){q.focus({preventScroll:true})},450)});}
 
  addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;document.body.classList.toggle('hdhid',hd.getBoundingClientRect().bottom<(tp?tp.offsetHeight:0)+4)})},{passive:true});
+})();
+</script><div id="zoomv" role="dialog" aria-label="Product photo"><button type="button" aria-label="Close">&times;</button><small>Pinch to zoom · tap to close</small></div>
+<script>
+(function(){var z=document.getElementById('zoomv');
+ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#pBox>.art>img,#pBox>.art>svg');if(t){var c=t.cloneNode(true);c.removeAttribute('style');var o=z.querySelector('img,svg');if(o)o.remove();z.insertBefore(c,z.firstChild);z.classList.add('on');return}
+  if(z.classList.contains('on')&&z.contains(e.target)){z.classList.remove('on')}});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')z.classList.remove('on')});
 })();
 </script></body>
 </html>
